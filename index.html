@@ -1,56 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Assignment Tracker. Organize your schoolwork, manage deadlines, and track your progress.">
-  <title>Assignment Tracker — Stay organized.</title>
+  <meta name="theme-color" content="#151827">
+  <meta name="description" content="Organize assignments, manage deadlines, and track your progress with Assignment Tracker for Android.">
+
+  <title>Assignment Tracker — Take Control</title>
+
+  <link rel="icon" href="./assets/logo.png">
 
   <script>
     try {
-      const saved = localStorage.getItem("website-theme");
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.dataset.theme = saved;
-      }
+      document.documentElement.dataset.theme =
+        localStorage.getItem("website-theme") || "dark";
     } catch {}
   </script>
 
   <style>
     :root {
       color-scheme: dark;
-      --bg: #111827;
-      --surface: #151f31;
-      --surface-alt: #1c2b4b;
-      --surface-hover: #24334e;
-      --text: #f1f5ff;
-      --muted: #aebbd0;
-      --border: #304059;
-      --primary: #aebdff;
-      --primary-text: #111827;
-      --green: #69d6b0;
-      --pink: #ff91a8;
-      --yellow: #f3c76b;
-      --blue: #96afff;
-      --header: #151f31;
+      --background: #151827;
+      --surface: #1b2033;
+      --surface-alt: #222b47;
+      --text: #f0f3ff;
+      --muted: #a9b2c6;
+      --primary: #b5afff;
+      --primary-text: #151827;
+      --border: #343d56;
+      --green: #60d5b0;
+      --header: #151827;
     }
 
     [data-theme="light"] {
       color-scheme: light;
-      --bg: #f0f4fa;
+      --background: #f0f3fb;
       --surface: #ffffff;
-      --surface-alt: #e5edff;
-      --surface-hover: #e8eef9;
-      --text: #172238;
-      --muted: #566479;
-      --border: #d5deec;
-      --primary: #4568d4;
+      --surface-alt: #e3e9fa;
+      --text: #172137;
+      --muted: #59667c;
+      --primary: #4563ce;
       --primary-text: #ffffff;
-      --green: #249d78;
-      --pink: #e66b80;
-      --yellow: #e6ac43;
-      --blue: #4568d4;
+      --border: #d6ddec;
+      --green: #19876b;
       --header: #ffffff;
     }
 
@@ -65,21 +57,12 @@
 
     body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      background: var(--background);
       color: var(--text);
-      line-height: 1.65;
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.6;
       transition: background .25s, color .25s;
-    }
-
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
     }
 
     a {
@@ -87,29 +70,51 @@
       text-decoration: none;
     }
 
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
     button:focus-visible,
     a:focus-visible {
       outline: 3px solid var(--primary);
-      outline-offset: 5px;
+      outline-offset: 4px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    p {
+      color: var(--muted);
     }
 
     .container {
-      width: min(1180px, calc(100% - 48px));
-      margin-inline: auto;
+      width: min(1280px, 90%);
+      margin: auto;
     }
 
     .icon {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
+      fill: none;
       stroke: currentColor;
       stroke-width: 1.8;
-      fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
     }
-
-    /* Navigation */
 
     header {
       position: sticky;
@@ -124,109 +129,85 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 750;
-      letter-spacing: -.5px;
+      white-space: nowrap;
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
-    }
-
-    .logo-fallback {
-      width: 36px;
-      height: 36px;
-      display: none;
-      place-items: center;
       border-radius: 50%;
-      background: var(--surface-alt);
-      color: var(--primary);
     }
 
     .nav-right,
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 25px;
     }
 
     .nav-links a {
-      color: var(--muted);
       font-size: 14px;
+      color: var(--muted);
       font-weight: 600;
-      transition: color .2s;
     }
 
     .nav-links a:hover {
       color: var(--primary);
     }
 
-    .theme-toggle,
-    .carousel-arrow {
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
       display: grid;
       place-items: center;
-      width: 43px;
-      height: 43px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      transition: background .2s, color .2s;
+      flex-shrink: 0;
     }
-
-    .theme-toggle:hover,
-    .carousel-arrow:hover {
-      background: var(--surface-hover);
-      color: var(--primary);
-    }
-
-    /* Hero */
 
     .hero {
-      padding: 76px 0 68px;
-      overflow: hidden;
+      padding: 75px 0 85px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: .9fr 1.1fr;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 35px;
+      gap: 45px;
     }
 
     .eyebrow {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      color: var(--primary);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: .8px;
-      color: var(--primary);
+      letter-spacing: 1.4px;
       text-transform: uppercase;
+      margin-bottom: 24px;
     }
 
     .eyebrow-dot {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
       background: var(--green);
+      border-radius: 50%;
     }
 
     h1 {
-      font-size: clamp(42px, 5.3vw, 72px);
-      letter-spacing: -.055em;
-      line-height: 1.08;
-      margin: 22px 0;
+      font-size: clamp(40px, 5vw, 76px);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+      margin-bottom: 25px;
     }
 
     h1 span {
@@ -234,10 +215,9 @@
     }
 
     .hero-description {
-      color: var(--muted);
+      max-width: 490px;
       font-size: 17px;
-      max-width: 480px;
-      line-height: 1.85;
+      line-height: 1.9;
     }
 
     .hero-actions {
@@ -252,31 +232,28 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 14px 21px;
+      min-height: 52px;
+      padding: 14px 23px;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
-      border: 1px solid transparent;
-      transition: background .2s, transform .2s;
+      transition: transform .2s, opacity .2s;
     }
 
     .btn:hover {
       transform: translateY(-2px);
+      opacity: .9;
     }
 
     .btn-primary {
       background: var(--primary);
       color: var(--primary-text);
+      border: 1px solid var(--primary);
     }
 
     .btn-secondary {
-      border-color: var(--border);
       background: var(--surface);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
+      border: 1px solid var(--border);
     }
 
     .btn[aria-disabled="true"] {
@@ -285,144 +262,105 @@
     }
 
     .hero-note {
-      color: var(--muted);
       font-size: 12px;
-      margin-top: 18px;
+      margin-top: 17px;
     }
 
-    /* Version preview carousel */
+    /* Interactive phone carousel */
 
     .preview {
       min-width: 0;
+      text-align: center;
     }
 
     .preview-stage {
-      height: 550px;
       position: relative;
+      height: 500px;
       isolation: isolate;
+      touch-action: pan-y;
     }
 
     .preview-stage::before {
       content: "";
       position: absolute;
-      inset: 12% 5%;
+      inset: 25px 0 45px;
       background: var(--surface-alt);
-      border-radius: 40px;
+      border-radius: 42px;
       z-index: -1;
     }
 
     .phone {
       position: absolute;
+      top: 50%;
       left: 50%;
-      top: 48%;
-      width: 238px;
-      aspect-ratio: 691 / 1536;
+      width: 43%;
+      max-width: 235px;
       padding: 5px;
-      border: 1px solid var(--border);
+      background: #0c101b;
+      border: 2px solid #41495b;
       border-radius: 25px;
-      background: var(--surface);
       overflow: hidden;
-      transition: transform .45s ease,
-        opacity .45s ease, filter .45s ease;
-      cursor: pointer;
+      aspect-ratio: 691 / 1536;
+      transition:
+        transform .45s ease,
+        opacity .45s ease,
+        filter .45s ease;
     }
 
     .phone img {
       display: block;
       width: 100%;
       height: 100%;
+      object-fit: contain;
       border-radius: 19px;
-      object-fit: cover;
     }
 
     .phone.center {
-      transform: translate(-50%, -50%) scale(1);
+      transform: translate(-50%, -50%);
       z-index: 3;
       opacity: 1;
       filter: none;
-      cursor: default;
     }
 
     .phone.left {
-      transform: translate(-103%, -46%)
-        scale(.82) rotate(-7deg);
+      transform:
+        translate(-100%, -50%)
+        rotate(-9deg)
+        scale(.86);
       z-index: 1;
-      opacity: .65;
-      filter: blur(1.4px);
+      opacity: .58;
+      filter: blur(1.3px);
     }
 
     .phone.right {
-      transform: translate(3%, -46%)
-        scale(.82) rotate(7deg);
+      transform:
+        translate(0%, -50%)
+        rotate(9deg)
+        scale(.86);
       z-index: 1;
-      opacity: .65;
-      filter: blur(1.4px);
+      opacity: .58;
+      filter: blur(1.3px);
     }
 
     .phone.left:hover,
     .phone.right:hover {
-      opacity: .95;
-      filter: blur(.5px);
+      opacity: .85;
     }
 
     .phone-fallback {
       height: 100%;
-      padding: 18px 12px;
-      border-radius: 19px;
-      background: #f5f6fb;
-      color: #242d42;
-      text-align: left;
-      overflow: hidden;
+      padding: 18px 10px;
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
     }
 
-    .phone-fallback strong {
-      font-size: 15px;
-    }
-
-    .mock-label {
-      font-size: 10px;
-      color: #657084;
-      margin: 6px 0 20px;
-    }
-
-    .mock-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .mock-stat {
-      padding: 15px 5px;
-      border: 1px solid #dce1eb;
-      border-left: 4px solid #5145e8;
-      border-radius: 10px;
-      background: white;
-      text-align: center;
-      font-size: 10px;
-    }
-
-    .mock-stat b {
-      display: block;
-      font-size: 23px;
-    }
-
-    .mock-row {
-      margin-top: 12px;
-      padding: 12px 8px;
-      background: white;
-      border: 1px solid #dce1eb;
+    .mock-block {
+      height: 48px;
+      margin: 12px 0;
+      background: var(--surface-alt);
       border-radius: 8px;
-      font-size: 10px;
-    }
-
-    .mock-action {
-      margin-top: 12px;
-      padding: 12px 8px;
-      border-radius: 8px;
-      background: #5145e8;
-      color: white;
-      font-size: 10px;
-      text-align: center;
     }
 
     .preview-controls {
@@ -430,11 +368,17 @@
       align-items: center;
       justify-content: center;
       gap: 20px;
+      margin-top: 14px;
+    }
+
+    .carousel-arrow {
+      width: 43px;
+      height: 43px;
+      font-size: 24px;
     }
 
     .preview-version {
       min-width: 150px;
-      text-align: center;
     }
 
     .preview-version strong {
@@ -443,146 +387,144 @@
     }
 
     .preview-version span {
-      color: var(--muted);
+      display: block;
       font-size: 12px;
-    }
-
-    .version-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .version-tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
       color: var(--muted);
-      border-radius: 8px;
-      padding: 6px 13px;
-      font-size: 12px;
-      font-weight: 650;
+      margin-top: 4px;
     }
 
-    .version-tab[aria-pressed="true"] {
-      background: var(--surface-alt);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
+    .version-tabs,
     .preview-theme {
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      margin-top: 18px;
-      font-size: 12px;
-      color: var(--muted);
+      margin-top: 17px;
     }
 
+    .version-tab,
     .preview-theme button {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 8px 14px;
       font-size: 12px;
     }
 
-    .preview-theme button[aria-pressed="true"] {
-      color: var(--primary);
-      border-color: var(--primary);
-      background: var(--surface-alt);
+    .preview-theme span {
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    /* Sections */
+    button[aria-pressed="true"] {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sections and feature cards */
 
     section {
       padding: 65px 0;
     }
 
     .section-heading {
-      max-width: 620px;
-      margin-bottom: 30px;
+      max-width: 700px;
+      margin-bottom: 32px;
     }
 
     .section-kicker {
       color: var(--primary);
-      font-size: 12px;
-      font-weight: 750;
       text-transform: uppercase;
       letter-spacing: 1.5px;
+      font-size: 12px;
+      font-weight: 750;
+      display: block;
+      margin-bottom: 12px;
     }
 
     h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      letter-spacing: -1.5px;
+      font-size: clamp(28px, 3vw, 42px);
       line-height: 1.2;
-      margin: 12px 0;
+      letter-spacing: -1px;
+      margin-bottom: 15px;
     }
 
     h3 {
-      margin: 0 0 12px;
       font-size: 19px;
-      letter-spacing: -.5px;
-    }
-
-    .section-heading p,
-    .muted {
-      color: var(--muted);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px;
-    }
-
-    /* Features */
-
-    .feature-section {
-      border-top: 1px solid var(--border);
+      line-height: 1.4;
+      margin-bottom: 12px;
     }
 
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
     }
 
     .feature-icon {
-      width: 45px;
-      height: 45px;
-      border-radius: 12px;
       display: grid;
       place-items: center;
-      background: var(--surface-alt);
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       color: var(--primary);
+      background: var(--surface-alt);
       margin-bottom: 20px;
     }
 
     .feature-card p {
       font-size: 14px;
-      color: var(--muted);
-      margin: 0;
     }
 
-    /* New release showcase */
+    /* Release center */
 
-    .showcase {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 38px;
+    .release-grid,
+    .guide-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
+      gap: 20px;
     }
 
-    .showcase p {
+    .release-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .label {
+      font-size: 13px;
       color: var(--muted);
+    }
+
+    .release-status {
+      font-size: 12px;
+      color: var(--green);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+    }
+
+    .version {
+      font-size: 58px;
+      font-weight: 750;
+      letter-spacing: -2px;
+      margin: 12px 0;
+      color: var(--primary);
+    }
+
+    .release-download {
+      width: 100%;
+      margin: 12px 0 20px;
     }
 
     .changelog {
@@ -593,10 +535,11 @@
 
     .changelog li {
       display: flex;
+      align-items: flex-start;
       gap: 12px;
-      padding: 13px 0;
-      font-size: 14px;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
+      font-size: 14px;
     }
 
     .changelog li:last-child {
@@ -605,123 +548,39 @@
 
     .check {
       color: var(--green);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* Release center */
-
-    .release-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .release-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .label {
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 750;
-      letter-spacing: 1px;
-    }
-
-    .release-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .release-status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .version {
-      font-size: 55px;
-      font-weight: 750;
-      letter-spacing: -2.5px;
-      line-height: 1.3;
-      margin: 14px 0;
-    }
-
-    .release-download {
-      width: 100%;
-      margin: 12px 0;
-    }
-
-    .release-grid .muted {
-      font-size: 13px;
+      font-weight: bold;
     }
 
     /* Download statistics */
 
     .statistics-card {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 30px;
       background: var(--surface-alt);
-    }
-
-    .statistics-card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 0;
+      padding: 40px;
     }
 
     .download-number {
-      font-size: clamp(42px, 7vw, 65px);
-      font-weight: 750;
-      letter-spacing: -2px;
-      color: var(--primary);
+      font-size: 60px;
       line-height: 1.2;
-      text-align: right;
-    }
-
-    /* Installation guide */
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      font-weight: 750;
+      color: var(--primary);
     }
 
     .step-number {
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      background: var(--surface-alt);
-      color: var(--primary);
-      border-radius: 11px;
+      font-size: 30px;
       font-weight: 750;
-      margin-bottom: 20px;
-    }
-
-    .guide-grid p {
-      font-size: 14px;
-      color: var(--muted);
+      color: var(--primary);
+      margin-bottom: 15px;
     }
 
     /* Footer */
 
     footer {
       border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 38px 0;
+      padding: 40px 0;
     }
 
     .footer-content {
@@ -732,16 +591,16 @@
     }
 
     footer p {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 6px 0 0;
+      font-size: 13px;
+      margin: 5px 0;
     }
 
     .footer-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 20px;
-      font-size: 13px;
       color: var(--muted);
+      font-size: 14px;
     }
 
     .footer-links a:hover {
@@ -753,20 +612,25 @@
     @media (max-width: 950px) {
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-copy {
         text-align: center;
       }
 
       .hero-description {
-        margin-inline: auto;
+        margin-left: auto;
+        margin-right: auto;
       }
 
-      .hero-actions {
+      .hero-actions,
+      .eyebrow {
         justify-content: center;
       }
 
       .preview {
-        max-width: 580px;
-        width: 100%;
+        width: min(560px, 100%);
         margin: auto;
       }
 
@@ -774,35 +638,28 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .showcase {
-        grid-template-columns: 1fr;
-        gap: 15px;
+      .nav-links {
+        display: none;
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 600px) {
       .container {
-        width: calc(100% - 32px);
+        width: 91%;
       }
 
       .navbar {
-        min-height: 66px;
-        gap: 10px;
+        min-height: 65px;
       }
 
       .brand {
-        font-size: 15px;
-        gap: 8px;
+        font-size: 16px;
+        gap: 9px;
       }
 
-      .brand-logo,
-      .logo-fallback {
-        width: 30px;
-        height: 30px;
-      }
-
-      .nav-links {
-        display: none;
+      .brand-logo {
+        width: 31px;
+        height: 31px;
       }
 
       .hero {
@@ -810,7 +667,8 @@
       }
 
       h1 {
-        font-size: 44px;
+        font-size: 43px;
+        letter-spacing: -1.7px;
       }
 
       .hero-description {
@@ -822,21 +680,11 @@
       }
 
       .preview-stage {
-        height: 460px;
+        height: clamp(300px, 108vw, 470px);
       }
 
       .phone {
-        width: min(195px, 52vw);
-      }
-
-      .phone.left {
-        transform: translate(-92%, -46%)
-          scale(.77) rotate(-6deg);
-      }
-
-      .phone.right {
-        transform: translate(-8%, -46%)
-          scale(.77) rotate(6deg);
+        width: 49%;
       }
 
       .feature-grid,
@@ -846,22 +694,16 @@
       }
 
       section {
-        padding: 40px 0;
+        padding: 38px 0;
       }
 
-      .card,
-      .showcase {
-        padding: 22px;
+      .card {
+        padding: 23px;
       }
 
       .statistics-card {
         flex-direction: column;
-        text-align: center;
-        gap: 15px;
-      }
-
-      .download-number {
-        text-align: center;
+        align-items: flex-start;
       }
 
       .footer-content {
@@ -871,11 +713,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
       *, *::before, *::after {
+        scroll-behavior: auto !important;
         transition: none !important;
       }
     }
@@ -884,16 +723,15 @@
 
 <body>
 
-  <!-- Reusable SVG icons -->
+  <!-- SVG icons -->
 
   <svg xmlns="http://www.w3.org/2000/svg"
        style="display:none" aria-hidden="true">
 
     <symbol id="i-sun" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="4"/>
-      <path d="M12 2v2M12 20v2M2 12h2M20 12h2
-        M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4
-        M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2
+        M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
     </symbol>
 
     <symbol id="i-moon" viewBox="0 0 24 24">
@@ -931,41 +769,18 @@
       <path d="M3 6h7l2 3h9v11H3Z"/>
     </symbol>
 
-    <symbol id="i-refresh" viewBox="0 0 24 24">
-      <path d="M20 7v5h-5M4 17v-5h5"/>
-      <path d="M5 9a8 8 0 0 1 14-3l1 6
-        M19 15a8 8 0 0 1-14 3l-1-6"/>
-    </symbol>
-
-    <symbol id="i-left" viewBox="0 0 24 24">
-      <path d="m15 5-7 7 7 7"/>
-    </symbol>
-
-    <symbol id="i-right" viewBox="0 0 24 24">
-      <path d="m9 5 7 7-7 7"/>
-    </symbol>
-
-    <symbol id="i-check" viewBox="0 0 24 24">
-      <path d="m5 12 4 4L19 6"/>
-    </symbol>
   </svg>
 
   <!-- Navigation -->
 
   <header>
-    <nav class="navbar container" aria-label="Main navigation">
+    <nav class="navbar container">
 
       <a class="brand" href="#home">
         <img class="brand-logo"
              src="./assets/logo.png"
              alt=""
-             onerror="this.style.display='none';
-               this.nextElementSibling.style.display='grid'">
-
-        <span class="logo-fallback">
-          <svg class="icon"><use href="#i-list"/></svg>
-        </span>
-
+             onerror="this.hidden=true">
         Assignment Tracker
       </a>
 
@@ -973,8 +788,8 @@
 
         <div class="nav-links">
           <a href="#features">Features</a>
-          <a href="#whats-new">What's new</a>
-          <a href="#latest">Downloads</a>
+          <a href="#latest">Release notes</a>
+          <a href="#statistics">Downloads</a>
           <a href="#guide">Update guide</a>
         </div>
 
@@ -990,9 +805,9 @@
     </nav>
   </header>
 
-  <!-- Hero -->
-
   <main id="home">
+
+    <!-- Hero -->
 
     <div class="hero">
       <div class="container hero-grid">
@@ -1002,7 +817,7 @@
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
             <span id="showcase-status">
-              Introducing version 2.3.2
+              Latest release · v2.3.2
             </span>
           </div>
 
@@ -1022,7 +837,7 @@
 
             <a class="btn btn-primary"
                id="hero-download"
-               href="https://github.com/franceul/assignment-tracker-updates/releases/download/v2.2/AssignmentTracker-v2.2.apk">
+               href="https://github.com/franceul/assignment-tracker-updates/releases/latest">
 
               <svg class="icon">
                 <use href="#i-download"/>
@@ -1031,15 +846,17 @@
               Download for Android
             </a>
 
-            <a class="btn btn-secondary" href="#whats-new">
-              Explore what's new
+            <a class="btn btn-secondary"
+               href="#features">
+              Explore features
             </a>
 
           </div>
 
           <p class="hero-note">
             Free to download · Android APK ·
-            Latest release: <span id="hero-version">2.2</span>
+            Latest release:
+            <span id="hero-version">2.3.2</span>
           </p>
 
         </div>
@@ -1048,15 +865,14 @@
 
         <div class="preview">
 
-          <div class="preview-stage" id="preview-stage"
-               aria-label="Assignment Tracker version previews">
+          <div class="preview-stage" id="preview-stage">
 
             <button class="phone left"
                     data-version="0"
                     aria-label="Preview version 2.1">
 
               <img src="./assets/v2.1.jpg"
-                   alt="Assignment Tracker version 2.1"
+                   alt="Assignment Tracker v2.1"
                    onerror="showFallback(this, '2.1')">
             </button>
 
@@ -1065,7 +881,7 @@
                     aria-label="Preview version 2.2">
 
               <img src="./assets/v2.2.jpg"
-                   alt="Assignment Tracker version 2.2"
+                   alt="Assignment Tracker v2.2"
                    onerror="showFallback(this, '2.2')">
             </button>
 
@@ -1075,7 +891,7 @@
 
               <img id="current-preview"
                    src="./assets/v2.3-dark.jpg"
-                   alt="Assignment Tracker version 2.3.2 in dark mode"
+                   alt="Assignment Tracker v2.3.2 dark mode"
                    onerror="showFallback(this, '2.3.2')">
             </button>
 
@@ -1086,32 +902,31 @@
             <button class="carousel-arrow"
                     id="previous-version"
                     aria-label="Previous version">
-
-              <svg class="icon">
-                <use href="#i-left"/>
-              </svg>
+              &#8249;
             </button>
 
-            <div class="preview-version" aria-live="polite">
-              <strong id="preview-version">Version 2.3.2</strong>
+            <div class="preview-version"
+                 aria-live="polite">
+
+              <strong id="preview-version">
+                Version 2.3.2
+              </strong>
+
               <span id="preview-caption">
                 A redesigned experience
               </span>
+
             </div>
 
             <button class="carousel-arrow"
                     id="next-version"
                     aria-label="Next version">
-
-              <svg class="icon">
-                <use href="#i-right"/>
-              </svg>
+              &#8250;
             </button>
 
           </div>
 
-          <div class="version-tabs"
-               aria-label="Select a version">
+          <div class="version-tabs">
 
             <button class="version-tab"
                     data-select="0"
@@ -1149,12 +964,14 @@
 
     <!-- Features -->
 
-    <section class="feature-section" id="features">
+    <section id="features">
       <div class="container">
 
         <div class="section-heading">
 
-          <span class="section-kicker">Built for students</span>
+          <span class="section-kicker">
+            Built for students
+          </span>
 
           <h2>Everything you need to stay on track.</h2>
 
@@ -1168,150 +985,112 @@
         <div class="feature-grid">
 
           <article class="card feature-card">
+
             <div class="feature-icon">
-              <svg class="icon"><use href="#i-list"/></svg>
+              <svg class="icon">
+                <use href="#i-list"/>
+              </svg>
             </div>
+
             <h3>Organize assignments</h3>
+
             <p>
               Manage assignments, subjects, deadlines,
-              and progress from a single organized workspace.
+              and progress from a single organized
+              workspace.
             </p>
+
           </article>
 
           <article class="card feature-card">
+
             <div class="feature-icon">
-              <svg class="icon"><use href="#i-chart"/></svg>
+              <svg class="icon">
+                <use href="#i-chart"/>
+              </svg>
             </div>
+
             <h3>Visualize your progress</h3>
+
             <p>
-              See your completion rate and assignment
-              status using a customizable dashboard.
+              Understand your workload at a glance.
+              Choose between an interactive-looking
+              pie chart dashboard and a traditional
+              block layout.
             </p>
+
           </article>
 
           <article class="card feature-card">
+
             <div class="feature-icon">
-              <svg class="icon"><use href="#i-search"/></svg>
+              <svg class="icon">
+                <use href="#i-search"/>
+              </svg>
             </div>
+
             <h3>Find what matters</h3>
+
             <p>
-              Search assignments and filter by subject,
-              status, or assignment view.
+              Search and filter assignments by
+              subject, status, and assignment view.
+              Focus on the tasks that need your attention.
             </p>
+
           </article>
 
           <article class="card feature-card">
+
             <div class="feature-icon">
-              <svg class="icon"><use href="#i-copy"/></svg>
+              <svg class="icon">
+                <use href="#i-copy"/>
+              </svg>
             </div>
+
             <h3>Share your assignments</h3>
+
             <p>
               Copy assignment lists to your clipboard
-              for convenient sharing and planning.
+              for convenient sharing, group planning,
+              and personal reminders.
             </p>
+
           </article>
 
           <article class="card feature-card">
+
             <div class="feature-icon">
-              <svg class="icon"><use href="#i-folder"/></svg>
+              <svg class="icon">
+                <use href="#i-folder"/>
+              </svg>
             </div>
+
             <h3>Keep your data safe</h3>
+
             <p>
               Create local backups of your assignments
-              and restore them whenever necessary.
+              and restore them when necessary.
             </p>
+
           </article>
 
           <article class="card feature-card">
+
             <div class="feature-icon">
-              <svg class="icon"><use href="#i-moon"/></svg>
+              <svg class="icon">
+                <use href="#i-moon"/>
+              </svg>
             </div>
+
             <h3>Make it yours</h3>
+
             <p>
-              Choose between light and dark themes
-              to suit your preferences.
+              Choose between refined light and dark
+              themes for a comfortable experience
+              throughout the day.
             </p>
+
           </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Version 2.3 showcase -->
-
-    <section id="whats-new">
-      <div class="container">
-
-        <div class="showcase">
-
-          <div>
-            <span class="section-kicker">The next chapter</span>
-
-            <h2>
-              Familiar purpose.<br>
-              A refined experience.
-            </h2>
-
-            <p>
-              Assignment Tracker v2.3.2 introduces
-              a refreshed visual identity, improved
-              navigation, and a more intuitive way
-              to manage your assignments.
-            </p>
-
-            <p id="upcoming-note">
-              Preview the upcoming release while
-              we prepare it for distribution.
-            </p>
-
-            <a class="btn btn-secondary" href="#latest">
-              Visit release center
-            </a>
-          </div>
-
-          <ul class="changelog">
-
-            <li>
-              <span class="check">✓</span>
-              Redesigned Home and Settings pages
-            </li>
-
-            <li>
-              <span class="check">✓</span>
-              Refreshed light and dark color palettes
-            </li>
-
-            <li>
-              <span class="check">✓</span>
-              Customizable pie chart and block dashboards
-            </li>
-
-            <li>
-              <span class="check">✓</span>
-              Improved assignment cards and navigation
-            </li>
-
-            <li>
-              <span class="check">✓</span>
-              Persistent search and filters across pages
-            </li>
-
-            <li>
-              <span class="check">✓</span>
-              Clipboard export respects selected filters
-            </li>
-
-            <li>
-              <span class="check">✓</span>
-              Clearer assignment counts and empty states
-            </li>
-
-            <li>
-              <span class="check">✓</span>
-              General usability improvements and bug fixes
-            </li>
-
-          </ul>
 
         </div>
       </div>
@@ -1323,11 +1102,18 @@
       <div class="container">
 
         <div class="section-heading">
-          <span class="section-kicker">Release center</span>
+
+          <span class="section-kicker">
+            Release center
+          </span>
+
           <h2>Get the latest release.</h2>
+
           <p>
-            Official Android downloads and release information.
+            Official Android downloads and
+            release information.
           </p>
+
         </div>
 
         <div class="release-grid">
@@ -1335,28 +1121,37 @@
           <article class="card">
 
             <div class="release-top">
-              <span class="label">Latest published version</span>
+
+              <span class="label">
+                Latest published version
+              </span>
+
               <span class="release-status"
-                    id="release-status">Available</span>
+                    id="release-status">
+                Available
+              </span>
+
             </div>
 
-            <div class="version" id="version">v2.2</div>
+            <div class="version" id="version">
+              v2.3.2
+            </div>
 
-            <p class="muted">
-              Download the latest published Android
-              version of Assignment Tracker.
+            <p>
+              Download the latest version of
+              Assignment Tracker for Android.
             </p>
 
             <a class="btn btn-primary release-download"
                id="download"
-               href="https://github.com/franceul/assignment-tracker-updates/releases/download/v2.2/AssignmentTracker-v2.2.apk">
-              Download APK v2.2
+               href="https://github.com/franceul/assignment-tracker-updates/releases/latest">
+              Download APK v2.3.2
             </a>
 
-            <p class="muted">
+            <p>
               Back up your assignments before updating.
-              Install the new APK over your existing app
-              without uninstalling it.
+              Install the new APK over your existing
+              app without uninstalling it.
             </p>
 
           </article>
@@ -1366,11 +1161,32 @@
             <h3>Release notes</h3>
 
             <ul class="changelog" id="release-notes">
+
               <li>
                 <span class="check">✓</span>
-                Assignment Tracker v2.2 is now
-                available for Android.
+                Redesigned Home and Settings pages
               </li>
+
+              <li>
+                <span class="check">✓</span>
+                Refined light and dark themes
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                Customizable dashboard styles
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                Improved assignment cards
+              </li>
+
+              <li>
+                <span class="check">✓</span>
+                General usability improvements
+              </li>
+
             </ul>
 
           </article>
@@ -1387,6 +1203,7 @@
         <div class="card statistics-card">
 
           <div>
+
             <span class="section-kicker">
               Our community
             </span>
@@ -1396,16 +1213,21 @@
             <p id="download-count-note">
               Loading GitHub download statistics...
             </p>
+
           </div>
 
           <div>
+
             <div class="download-number"
                  id="download-count"
-                 aria-live="polite">—</div>
+                 aria-live="polite">
+              —
+            </div>
 
             <div class="label">
               Total APK downloads
             </div>
+
           </div>
 
         </div>
@@ -1418,11 +1240,18 @@
       <div class="container">
 
         <div class="section-heading">
-          <span class="section-kicker">Getting started</span>
+
+          <span class="section-kicker">
+            Getting started
+          </span>
+
           <h2>Keep your app up to date.</h2>
+
           <p>
-            Two convenient ways to receive updates.
+            Check for new versions and install
+            the latest official release.
           </p>
+
         </div>
 
         <div class="guide-grid">
@@ -1431,17 +1260,18 @@
 
             <div class="step-number">01</div>
 
-            <h3>Check inside the app</h3>
+            <h3>Check for updates</h3>
 
             <p>
               Open Assignment Tracker and select
               <strong>Settings → Check for updates.</strong>
-              Follow the available update instructions.
             </p>
 
             <p>
-              Compatible over-the-air updates may
-              be installed without downloading a new APK.
+              On older versions, the update button
+              may be located on the Home page.
+              Follow the instructions to access
+              the latest release.
             </p>
 
           </article>
@@ -1453,15 +1283,15 @@
             <h3>Install the latest APK</h3>
 
             <p>
-              Download the latest release from this website.
+              Download the latest APK from this website.
               Android may ask you to allow installation
               from your browser or file manager.
             </p>
 
             <p>
-              Back up your assignments first and
-              <strong>do not uninstall your existing app</strong>
-              when installing a compatible update.
+              Back up your assignments first.
+              Install the compatible update without
+              uninstalling your existing app.
             </p>
 
           </article>
@@ -1478,20 +1308,26 @@
     <div class="container footer-content">
 
       <div>
+
         <strong>Assignment Tracker</strong>
+
         <p>Stay organized. Finish on time.</p>
+
         <p>&copy; 2026 Assignment Tracker.</p>
+
       </div>
 
       <div class="footer-links">
 
         <a href="https://github.com/franceul/assignment-tracker-updates/releases"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
           GitHub Releases
         </a>
 
         <a href="https://www.facebook.com/profile.php?id=61596137370634"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
           Facebook
         </a>
 
@@ -1502,32 +1338,65 @@
 
   <script>
 
+    const $ = id => document.getElementById(id);
+
+    /* Missing screenshot fallback */
+
+    function showFallback(image, version) {
+
+      const fallback = document.createElement("div");
+
+      fallback.className = "phone-fallback";
+
+      const heading = document.createElement("strong");
+
+      heading.textContent = "Assignment Tracker";
+
+      const label = document.createElement("p");
+
+      label.textContent =
+        "v" + version + " · Preview unavailable";
+
+      fallback.append(heading, label);
+
+      for (let i = 0; i < 5; i++) {
+
+        const block = document.createElement("div");
+
+        block.className = "mock-block";
+
+        fallback.appendChild(block);
+      }
+
+      image.replaceWith(fallback);
+    }
+
     /* Theme management */
 
-    let previewTheme =
-      document.documentElement.dataset.theme || "dark";
+    let previewTheme = "dark";
 
     function setTheme(theme) {
+
+      theme = theme === "light" ? "light" : "dark";
+
       document.documentElement.dataset.theme = theme;
 
-      document.getElementById("theme-icon")
-        .setAttribute(
-          "href",
-          theme === "dark" ? "#i-sun" : "#i-moon"
-        );
+      $("theme-icon").setAttribute(
+        "href",
+        theme === "dark" ? "#i-sun" : "#i-moon"
+      );
 
-      document.getElementById("theme-toggle")
-        .setAttribute(
-          "aria-label",
-          theme === "dark"
-            ? "Switch to light mode"
-            : "Switch to dark mode"
-        );
+      $("theme-toggle").setAttribute(
+        "aria-label",
+        theme === "dark"
+          ? "Switch to light mode"
+          : "Switch to dark mode"
+      );
 
       document.querySelector('meta[name="theme-color"]')
         .setAttribute(
           "content",
-          theme === "dark" ? "#111827" : "#ffffff"
+          theme === "dark" ? "#151827" : "#ffffff"
         );
 
       try {
@@ -1538,6 +1407,7 @@
     }
 
     function setPreviewTheme(theme) {
+
       previewTheme = theme;
 
       const phone = document.querySelector(
@@ -1547,111 +1417,58 @@
       let image = phone.querySelector("img");
 
       if (!image) {
-        image = document.createElement("img");
-        image.id = "current-preview";
 
-        image.onerror = function() {
-          showFallback(this, "2.3.2");
-        };
+        image = document.createElement("img");
+
+        image.id = "current-preview";
 
         phone.replaceChildren(image);
       }
 
+      image.onerror = function() {
+        showFallback(this, "2.3.2");
+      };
+
       image.src = "./assets/v2.3-" + theme + ".jpg";
 
       image.alt =
-        "Assignment Tracker version 2.3.2 in " +
+        "Assignment Tracker v2.3.2 in " +
         theme + " mode";
 
-      document.getElementById("preview-light")
-        .setAttribute(
-          "aria-pressed",
-          String(theme === "light")
-        );
+      $("preview-light").setAttribute(
+        "aria-pressed",
+        String(theme === "light")
+      );
 
-      document.getElementById("preview-dark")
-        .setAttribute(
-          "aria-pressed",
-          String(theme === "dark")
-        );
+      $("preview-dark").setAttribute(
+        "aria-pressed",
+        String(theme === "dark")
+      );
     }
 
-    document.getElementById("theme-toggle")
-      .addEventListener("click", function() {
+    $("theme-toggle").addEventListener("click", () => {
 
-        const current =
-          document.documentElement.dataset.theme;
+      const current =
+        document.documentElement.dataset.theme;
 
-        setTheme(current === "dark" ? "light" : "dark");
-      });
+      setTheme(
+        current === "dark" ? "light" : "dark"
+      );
+    });
 
-    document.getElementById("preview-light")
-      .addEventListener("click", function() {
-        selectVersion(2);
-        setPreviewTheme("light");
-      });
+    $("preview-light").addEventListener("click", () => {
 
-    document.getElementById("preview-dark")
-      .addEventListener("click", function() {
-        selectVersion(2);
-        setPreviewTheme("dark");
-      });
+      selectVersion(2);
 
-    /* Missing screenshot fallback */
+      setPreviewTheme("light");
+    });
 
-    function showFallback(image, version) {
+    $("preview-dark").addEventListener("click", () => {
 
-      const fallback = document.createElement("div");
-      fallback.className = "phone-fallback";
+      selectVersion(2);
 
-      // All values here are internal, fixed preview labels.
-      fallback.innerHTML = `
-        <strong>Assignment Tracker</strong>
-
-        <div class="mock-label">
-          v${version} · Illustrative preview
-        </div>
-
-        <div class="mock-grid">
-          <div class="mock-stat">
-            <b>8</b>Total
-          </div>
-
-          <div class="mock-stat"
-               style="border-color:#e66b80">
-            <b>2</b>Overdue
-          </div>
-
-          <div class="mock-stat"
-               style="border-color:#e6ac43">
-            <b>1</b>In progress
-          </div>
-
-          <div class="mock-stat"
-               style="border-color:#249d78">
-            <b>5</b>Completed
-          </div>
-        </div>
-
-        <div class="mock-row">
-          Active · Overdue · Completed
-        </div>
-
-        <div class="mock-row">
-          Search assignments...
-        </div>
-
-        <div class="mock-row">
-          All Status · All Subjects
-        </div>
-
-        <div class="mock-action">
-          + New assignment
-        </div>
-      `;
-
-      image.replaceWith(fallback);
-    }
+      setPreviewTheme("dark");
+    });
 
     /* Interactive carousel */
 
@@ -1682,7 +1499,7 @@
         % versions.length;
 
       document.querySelectorAll(".phone")
-        .forEach(function(phone) {
+        .forEach(phone => {
 
           const version = Number(phone.dataset.version);
 
@@ -1691,9 +1508,13 @@
           );
 
           if (version === selectedVersion) {
+
             phone.classList.add("center");
+
             phone.setAttribute("aria-current", "true");
+
           } else {
+
             phone.classList.add(
               version === previous ? "left" : "right"
             );
@@ -1703,7 +1524,8 @@
         });
 
       document.querySelectorAll(".version-tab")
-        .forEach(function(tab) {
+        .forEach(tab => {
+
           tab.setAttribute(
             "aria-pressed",
             String(
@@ -1712,78 +1534,78 @@
           );
         });
 
-      document.getElementById("preview-version")
-        .textContent = versions[selectedVersion].name;
+      $("preview-version").textContent =
+        versions[selectedVersion].name;
 
-      document.getElementById("preview-caption")
-        .textContent = versions[selectedVersion].caption;
+      $("preview-caption").textContent =
+        versions[selectedVersion].caption;
     }
 
     document.querySelectorAll(".phone")
-      .forEach(function(phone) {
-        phone.addEventListener("click", function() {
+      .forEach(phone => {
+
+        phone.addEventListener("click", () => {
+
           selectVersion(Number(phone.dataset.version));
         });
       });
 
     document.querySelectorAll(".version-tab")
-      .forEach(function(tab) {
-        tab.addEventListener("click", function() {
+      .forEach(tab => {
+
+        tab.addEventListener("click", () => {
+
           selectVersion(Number(tab.dataset.select));
         });
       });
 
-    document.getElementById("previous-version")
-      .addEventListener("click", function() {
-        selectVersion(selectedVersion - 1);
-      });
+    $("previous-version").addEventListener("click", () => {
 
-    document.getElementById("next-version")
-      .addEventListener("click", function() {
-        selectVersion(selectedVersion + 1);
-      });
+      selectVersion(selectedVersion - 1);
+    });
+
+    $("next-version").addEventListener("click", () => {
+
+      selectVersion(selectedVersion + 1);
+    });
 
     /* Swipe support */
 
     let touchStart = null;
 
-    const stage = document.getElementById("preview-stage");
+    $("preview-stage").addEventListener(
+      "touchstart",
+      event => {
 
-    stage.addEventListener("touchstart", function(event) {
-      touchStart = event.changedTouches[0].clientX;
-    }, { passive: true });
+        touchStart = event.changedTouches[0].clientX;
 
-    stage.addEventListener("touchend", function(event) {
+      },
+      { passive: true }
+    );
 
-      if (touchStart === null) return;
+    $("preview-stage").addEventListener(
+      "touchend",
+      event => {
 
-      const distance =
-        event.changedTouches[0].clientX - touchStart;
+        if (touchStart === null) return;
 
-      if (Math.abs(distance) > 45) {
-        selectVersion(
-          selectedVersion + (distance < 0 ? 1 : -1)
-        );
-      }
+        const distance =
+          event.changedTouches[0].clientX - touchStart;
 
-      touchStart = null;
+        if (Math.abs(distance) > 45) {
 
-    }, { passive: true });
+          selectVersion(
+            selectedVersion + (distance < 0 ? 1 : -1)
+          );
+        }
 
-    /* Load published release information */
+        touchStart = null;
 
-    function compareVersions(a, b) {
+      },
+      { passive: true }
+    );
 
-      const first = a.replace(/^v/i, "").split(".").map(Number);
-      const second = b.replace(/^v/i, "").split(".").map(Number);
-
-      for (let i = 0; i < Math.max(first.length, second.length); i++) {
-        const difference = (first[i] || 0) - (second[i] || 0);
-        if (difference !== 0) return difference;
-      }
-
-      return 0;
-    }
+    /* Published release information */
 
     async function loadLatestRelease() {
 
@@ -1795,113 +1617,101 @@
         );
 
         if (!response.ok) {
-          throw new Error("Unable to load release information");
+
+          throw new Error("Release information unavailable");
         }
 
         const data = await response.json();
 
         const version = String(data.latestVersion || "")
-          .trim().replace(/^v/i, "");
+          .trim()
+          .replace(/^v/i, "");
 
         if (!/^\d+(\.\d+)*$/.test(version)) {
+
           throw new Error("Invalid version number");
         }
 
-        let validUrl = null;
+        const apkUrl = new URL(data.apkUrl);
 
-        try {
-          const parsed = new URL(data.apkUrl);
+        if (apkUrl.protocol !== "https:") {
 
-          if (parsed.protocol === "https:") {
-            validUrl = parsed.href;
-          }
-        } catch {}
+          throw new Error("Invalid download URL");
+        }
 
-        document.getElementById("version")
-          .textContent = "v" + version;
+        $("version").textContent = "v" + version;
 
-        document.getElementById("hero-version")
-          .textContent = version;
+        $("hero-version").textContent = version;
 
-        const buttons = [
-          document.getElementById("download"),
-          document.getElementById("hero-download")
-        ];
+        $("showcase-status").textContent =
+          "Latest release · v" + version;
 
-        buttons.forEach(function(button) {
+        $("download").href = apkUrl.href;
 
-          if (validUrl) {
-            button.href = validUrl;
-            button.removeAttribute("aria-disabled");
-          } else {
-            button.removeAttribute("href");
-            button.setAttribute("aria-disabled", "true");
-          }
-        });
+        $("hero-download").href = apkUrl.href;
 
-        document.getElementById("download")
-          .textContent = validUrl
-            ? "Download APK v" + version
-            : "Download unavailable";
+        $("download").textContent =
+          "Download APK v" + version;
 
-        document.getElementById("release-status")
-          .textContent = validUrl
-            ? "Available"
-            : "Unavailable";
+        $("release-status").textContent = "Available";
+
+        /* Load release notes safely */
 
         if (Array.isArray(data.releaseNotes)) {
 
-          const notes =
-            document.getElementById("release-notes");
+          const notes = $("release-notes");
 
           notes.replaceChildren();
 
-          data.releaseNotes.forEach(function(note) {
+          data.releaseNotes.forEach(note => {
 
-            if (typeof note !== "string" || !note.trim()) {
-              return;
-            }
+            if (
+              typeof note !== "string" ||
+              !note.trim()
+            ) return;
 
             const li = document.createElement("li");
+
             const check = document.createElement("span");
+
             const text = document.createElement("span");
 
             check.className = "check";
+
             check.textContent = "✓";
+
             text.textContent = note;
 
             li.append(check, text);
+
             notes.appendChild(li);
           });
 
           if (!notes.children.length) {
+
             const li = document.createElement("li");
+
             li.textContent = "No release notes provided.";
+
             notes.appendChild(li);
           }
         }
 
-        if (compareVersions(version, "2.3.2") >= 0 && validUrl) {
-
-          document.getElementById("showcase-status")
-            .textContent = "Version 2.3.2 is now available";
-
-          document.getElementById("upcoming-note")
-            .textContent =
-              "Experience the redesigned Assignment Tracker today.";
-
-        } else {
-
-          document.getElementById("showcase-status")
-            .textContent = "Coming soon · Version 2.3.2";
-        }
-
       } catch (error) {
 
-        console.warn("Release information unavailable:", error);
+        console.warn(error);
 
-        document.getElementById("release-status")
-          .textContent = "Cached information";
+        $("release-status").textContent =
+          "Information unavailable";
+
+        $("showcase-status").textContent =
+          "Assignment Tracker for Android";
+
+        $("hero-version").textContent = "See GitHub";
+
+        $("version").textContent = "Latest release";
+
+        $("download").textContent = "View GitHub releases";
       }
     }
 
@@ -1909,43 +1719,50 @@
 
     async function loadDownloadStatistics() {
 
-      const count =
-        document.getElementById("download-count");
+      const count = $("download-count");
 
-      const note =
-        document.getElementById("download-count-note");
+      const note = $("download-count-note");
 
       try {
 
         let total = 0;
+
         let page = 1;
 
         while (true) {
 
           const response = await fetch(
+
             "https://api.github.com/repos/franceul/" +
+
             "assignment-tracker-updates/releases" +
+
             "?per_page=100&page=" + page
           );
 
           if (!response.ok) {
+
             throw new Error("GitHub API unavailable");
           }
 
           const releases = await response.json();
 
           if (!Array.isArray(releases)) {
+
             throw new Error("Invalid GitHub response");
           }
 
-          releases.forEach(function(release) {
+          releases.forEach(release => {
 
-            (release.assets || []).forEach(function(asset) {
+            if (release.draft) return;
+
+            (release.assets || []).forEach(asset => {
 
               if (
                 typeof asset.name === "string" &&
                 asset.name.toLowerCase().endsWith(".apk")
               ) {
+
                 total += Number(asset.download_count) || 0;
               }
             });
@@ -1970,17 +1787,19 @@
       }
     }
 
-    /* Initialize */
+    /* Initialize website */
 
     setTheme(
       document.documentElement.dataset.theme || "dark"
     );
 
     selectVersion(2);
+
     loadLatestRelease();
+
     loadDownloadStatistics();
 
   </script>
 
 </body>
-</html>
+  </html>
