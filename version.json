@@ -1,10 +1,14 @@
-
 {
-  "latestVersion": "2.2",
+  "latestVersion": "2.3.2",
   "releaseNotes": [
-    "Assignment Tracker v2.2 is now available for Android."
+    "Completely redesigned Home and Settings interfaces.",
+    "Refined light and dark mode color palettes.",
+    "Customizable pie chart and block dashboards.",
+    "Improved assignment cards and navigation.",
+    "Clearer assignment counts and empty states.",
+    "General usability improvements and bug fixes."
   ],
-  "apkUrl": "https://github.com/franceul/assignment-tracker-updates/releases/download/v2.2/AssignmentTracker-v2.2.apk",
+  "apkUrl": "https://github.com/franceul/assignment-tracker-updates/releases/download/v2.3.2/AssignmentTracker-v2.3.2.apk",
   "websiteUrl": "https://franceul.github.io/assignment-tracker-updates/",
   "mandatory": false
 }
