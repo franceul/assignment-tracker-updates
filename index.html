@@ -1,25 +1,42 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
   <meta name="theme-color" content="#151827">
-  <meta name="description" content="Organize assignments, manage deadlines, and track your progress with Assignment Tracker for Android.">
+
+  <meta name="description"
+        content="Organize assignments, manage deadlines, and track your progress with Assignment Tracker for Android.">
 
   <title>Assignment Tracker — Take Control</title>
 
   <link rel="icon" href="./assets/logo.png">
 
+  <!-- Restore saved website theme before rendering -->
+
   <script>
     try {
+      const savedTheme =
+        localStorage.getItem("website-theme");
+
       document.documentElement.dataset.theme =
-        localStorage.getItem("website-theme") || "dark";
+        savedTheme === "light" ? "light" : "dark";
     } catch {}
   </script>
 
   <style>
+
+    /* ==========================================
+       COLOR PALETTE
+    ========================================== */
+
     :root {
       color-scheme: dark;
+
       --background: #151827;
       --surface: #1b2033;
       --surface-alt: #222b47;
@@ -34,6 +51,7 @@
 
     [data-theme="light"] {
       color-scheme: light;
+
       --background: #f0f3fb;
       --surface: #ffffff;
       --surface-alt: #e3e9fa;
@@ -45,6 +63,10 @@
       --green: #19876b;
       --header: #ffffff;
     }
+
+    /* ==========================================
+       GLOBAL STYLES
+    ========================================== */
 
     * {
       box-sizing: border-box;
@@ -90,6 +112,15 @@
       border: 1px solid var(--border);
       background: var(--surface);
       border-radius: 12px;
+      transition:
+        background .2s,
+        border-color .2s,
+        color .2s;
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: .45;
     }
 
     h1, h2, h3, p {
@@ -116,12 +147,17 @@
       flex-shrink: 0;
     }
 
+    /* ==========================================
+       NAVIGATION
+    ========================================== */
+
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       background: var(--header);
       border-bottom: 1px solid var(--border);
+      transition: background .25s, border-color .25s;
     }
 
     .navbar {
@@ -159,6 +195,7 @@
       font-size: 14px;
       color: var(--muted);
       font-weight: 600;
+      transition: color .2s;
     }
 
     .nav-links a:hover {
@@ -172,6 +209,15 @@
       place-items: center;
       flex-shrink: 0;
     }
+
+    .theme-toggle:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    /* ==========================================
+       HERO
+    ========================================== */
 
     .hero {
       padding: 75px 0 85px;
@@ -201,6 +247,7 @@
       height: 8px;
       background: var(--green);
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     h1 {
@@ -266,7 +313,9 @@
       margin-top: 17px;
     }
 
-    /* Interactive phone carousel */
+    /* ==========================================
+       INTERACTIVE PHONE CAROUSEL
+    ========================================== */
 
     .preview {
       min-width: 0;
@@ -287,6 +336,7 @@
       background: var(--surface-alt);
       border-radius: 42px;
       z-index: -1;
+      transition: background .25s;
     }
 
     .phone {
@@ -301,6 +351,7 @@
       border-radius: 25px;
       overflow: hidden;
       aspect-ratio: 691 / 1536;
+
       transition:
         transform .45s ease,
         opacity .45s ease,
@@ -315,6 +366,10 @@
       border-radius: 19px;
     }
 
+    .phone img[hidden] {
+      display: none;
+    }
+
     .phone.center {
       transform: translate(-50%, -50%);
       z-index: 3;
@@ -327,6 +382,7 @@
         translate(-100%, -50%)
         rotate(-9deg)
         scale(.86);
+
       z-index: 1;
       opacity: .58;
       filter: blur(1.3px);
@@ -337,6 +393,7 @@
         translate(0%, -50%)
         rotate(9deg)
         scale(.86);
+
       z-index: 1;
       opacity: .58;
       filter: blur(1.3px);
@@ -354,6 +411,11 @@
       background: var(--surface);
       color: var(--text);
       font-size: 12px;
+      overflow: hidden;
+    }
+
+    .phone-fallback p {
+      margin: 8px 0;
     }
 
     .mock-block {
@@ -362,6 +424,26 @@
       background: var(--surface-alt);
       border-radius: 8px;
     }
+
+    /* Screenshot switching */
+
+    .preview-image-enter {
+      animation: previewFade .35s ease;
+    }
+
+    @keyframes previewFade {
+      from {
+        opacity: .35;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ==========================================
+       PREVIEW CONTROLS
+    ========================================== */
 
     .preview-controls {
       display: flex;
@@ -375,6 +457,14 @@
       width: 43px;
       height: 43px;
       font-size: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .carousel-arrow:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--surface-alt);
     }
 
     .preview-version {
@@ -398,6 +488,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 17px;
     }
@@ -408,9 +499,18 @@
       font-size: 12px;
     }
 
+    .version-tab:hover,
+    .preview-theme button:hover {
+      border-color: var(--primary);
+    }
+
     .preview-theme span {
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .preview-theme[hidden] {
+      display: none;
     }
 
     button[aria-pressed="true"] {
@@ -419,7 +519,9 @@
       color: var(--primary);
     }
 
-    /* Sections and feature cards */
+    /* ==========================================
+       SECTIONS AND FEATURE CARDS
+    ========================================== */
 
     section {
       padding: 65px 0;
@@ -464,6 +566,10 @@
       border-radius: 20px;
       border: 1px solid var(--border);
       background: var(--surface);
+
+      transition:
+        background .25s,
+        border-color .25s;
     }
 
     .card p:last-child {
@@ -485,7 +591,9 @@
       font-size: 14px;
     }
 
-    /* Release center */
+    /* ==========================================
+       RELEASE CENTER
+    ========================================== */
 
     .release-grid,
     .guide-grid {
@@ -520,6 +628,7 @@
       letter-spacing: -2px;
       margin: 12px 0;
       color: var(--primary);
+      overflow-wrap: anywhere;
     }
 
     .release-download {
@@ -549,9 +658,16 @@
     .check {
       color: var(--green);
       font-weight: bold;
+      flex-shrink: 0;
     }
 
-    /* Download statistics */
+    .changelog span:last-child {
+      overflow-wrap: anywhere;
+    }
+
+    /* ==========================================
+       DOWNLOAD STATISTICS
+    ========================================== */
 
     .statistics-card {
       display: flex;
@@ -569,6 +685,10 @@
       color: var(--primary);
     }
 
+    /* ==========================================
+       UPDATE GUIDE
+    ========================================== */
+
     .step-number {
       font-size: 30px;
       font-weight: 750;
@@ -576,7 +696,9 @@
       margin-bottom: 15px;
     }
 
-    /* Footer */
+    /* ==========================================
+       FOOTER
+    ========================================== */
 
     footer {
       border-top: 1px solid var(--border);
@@ -607,9 +729,12 @@
       color: var(--primary);
     }
 
-    /* Responsive layout */
+    /* ==========================================
+       RESPONSIVE LAYOUT
+    ========================================== */
 
     @media (max-width: 950px) {
+
       .hero-grid {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -641,9 +766,11 @@
       .nav-links {
         display: none;
       }
+
     }
 
     @media (max-width: 600px) {
+
       .container {
         width: 91%;
       }
@@ -685,6 +812,7 @@
 
       .phone {
         width: 49%;
+        max-height: 100%;
       }
 
       .feature-grid,
@@ -710,115 +838,753 @@
         flex-direction: column;
         align-items: flex-start;
       }
+
+      .version {
+        font-size: 48px;
+      }
+
     }
 
+    @media (max-width: 360px) {
+
+      .brand {
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 37px;
+      }
+
+      .preview-controls {
+        gap: 10px;
+      }
+
+      .preview-version {
+        min-width: 130px;
+      }
+
+      .version-tab {
+        padding: 8px 11px;
+      }
+
+    }
+
+    /* ==========================================
+       ACCESSIBILITY
+    ========================================== */
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         transition: none !important;
+        animation: none !important;
       }
+
     }
+
+  /* CHRISTMAS — DARK */
+
+  [data-season="christmas"][data-theme="dark"] {
+    --background: #101f19;
+    --surface: #1d3026;
+    --surface-alt: #284638;
+    --text: #f3eee3;
+    --muted: #c3cdbd;
+    --primary: #d8c6a0;
+    --primary-text: #14271f;
+    --border: #3b5547;
+    --green: #a7deb7;
+    --header: #14271f;
+  }
+  
+  /* CHRISTMAS — LIGHT */
+  
+  [data-season="christmas"][data-theme="light"] {
+    --background: #f2f1df;
+    --surface: #fffdf0;
+    --surface-alt: #eee9d3;
+    --text: #14271f;
+    --muted: #455f50;
+    --primary: #24543c;
+    --primary-text: #ffffff;
+    --border: #d8cfb2;
+    --green: #087a55;
+    --header: #fffdf2;
+  }
+  
+  /* NEW YEAR — DARK */
+  
+  [data-season="new-year"][data-theme="dark"] {
+    --background: #141827;
+    --surface: #252d45;
+    --surface-alt: #2d3651;
+    --text: #f7f4ec;
+    --muted: #c5cbd8;
+    --primary: #dfc48c;
+    --primary-text: #141827;
+    --border: #424c68;
+    --green: #60d5b0;
+    --header: #1d2338;
+  }
+  
+  /* NEW YEAR — LIGHT */
+  
+  [data-season="new-year"][data-theme="light"] {
+    --background: #f3f0f9;
+    --surface: #fcfaff;
+    --surface-alt: #e5e1ef;
+    --text: #191b2b;
+    --muted: #55586d;
+    --primary: #394979;
+    --primary-text: #ffffff;
+    --border: #d2ccde;
+    --green: #007c63;
+    --header: #faf8ff;
+  }
+  
+  /* HALLOWEEN — DARK */
+  
+  [data-season="halloween"][data-theme="dark"] {
+    --background: #101522;
+    --surface: #1d2435;
+    --surface-alt: #30243e;
+    --text: #f4ebdd;
+    --muted: #d0c4dc;
+    --primary: #f29a38;
+    --primary-text: #161522;
+    --border: #69517d;
+    --green: #23dca5;
+    --header: #191d30;
+  }
+  
+  /* HALLOWEEN — LIGHT */
+  
+  [data-season="halloween"][data-theme="light"] {
+    --background: #39364d;
+    --surface: #4a405b;
+    --surface-alt: #534763;
+    --text: #fff3e3;
+    --muted: #e0d4eb;
+    --primary: #ffab4d;
+    --primary-text: #21182b;
+    --border: #86679c;
+    --green: #37e6b8;
+    --header: #353248;
+  }
+
+  /* ==========================================
+     PROFESSIONAL SEASONAL BACKGROUND
+  ========================================== */
+  
+  body {
+    isolation: isolate;
+  }
+  
+  .seasonal-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+  }
+  
+  /* Animated particles */
+  
+  #seasonal-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  
+  /* Decorative outlines */
+  
+  .season-decoration {
+    position: absolute;
+    width: clamp(200px, 24vw, 380px);
+    height: auto;
+    display: none;
+    color: var(--primary);
+    opacity: .085;
+    pointer-events: none;
+    transition: color .5s, opacity .5s;
+  }
+  
+  .top-right {
+    top: 45px;
+    right: -105px;
+    transform: rotate(8deg);
+  }
+  
+  .bottom-left {
+    bottom: -110px;
+    left: -95px;
+    transform: rotate(-8deg);
+  }
+  
+  /* Christmas */
+  
+  [data-season="christmas"] .christmas-decoration {
+    display: block;
+  }
+  
+  [data-season="christmas"] .seasonal-background {
+    background:
+      radial-gradient(
+        ellipse at 100% 0%,
+        rgba(85, 145, 102, .075),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 0% 100%,
+        rgba(216, 198, 160, .045),
+        transparent 40%
+      );
+  }
+  
+  /* New Year */
+  
+  [data-season="new-year"] .newyear-decoration {
+    display: block;
+  }
+  
+  [data-season="new-year"] .seasonal-background {
+    background:
+      radial-gradient(
+        ellipse at 100% 0%,
+        rgba(95, 111, 180, .09),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 0% 100%,
+        rgba(223, 196, 140, .045),
+        transparent 40%
+      );
+  }
+  
+  /* Halloween */
+  
+  [data-season="halloween"] .halloween-decoration {
+    display: block;
+    opacity: .105;
+  }
+  
+  [data-season="halloween"] .seasonal-background {
+    background:
+      radial-gradient(
+        ellipse at 100% 0%,
+        rgba(118, 98, 143, .12),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 0% 100%,
+        rgba(242, 154, 56, .055),
+        transparent 40%
+      );
+  }
+  
+  /* Light mode adjustments */
+  
+  [data-theme="light"] .season-decoration {
+    opacity: .09;
+  }
+  
+  /* Smooth website color transitions */
+  
+  body,
+  header,
+  .card,
+  .preview-stage::before,
+  .feature-icon,
+  button,
+  .btn,
+  .statistics-card {
+    transition:
+      background-color .4s ease,
+      border-color .4s ease,
+      color .4s ease,
+      transform .2s ease,
+      opacity .2s ease;
+  }
+  
+  /* Mobile decorations */
+  
+  @media (max-width: 600px) {
+  
+    .season-decoration {
+      width: 190px;
+      opacity: .075;
+    }
+  
+    .top-right {
+      top: 55px;
+      right: -75px;
+    }
+  
+    .bottom-left {
+      bottom: -65px;
+      left: -65px;
+    }
+  
+  }
+  
+  /* Accessibility */
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    #seasonal-canvas {
+      display: none;
+    }
+  
+    .season-decoration {
+      transition: none;
+    }
+  
+  }
+
+    /* App-only seasonal controls and foreground details */
+    .season-picker { overflow: hidden; margin-top: 14px; }
+    .season-picker[hidden] { display: none; }
+    .season-picker-inner { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:5px; }
+    .season-choice { padding:9px 15px; font-size:12px; font-weight:700; border-radius:10px; animation: seasonSlide .38s cubic-bezier(.22,.8,.25,1) both; animation-delay:var(--delay); transition:none; }
+    .season-choice.regular { background:var(--card); color:var(--text); border-color:var(--border); }
+    .season-choice.christmas { background:#284638; color:#f3eee3; border-color:#66866e; }
+    .season-choice.new-year { background:#252d45; color:#dfc48c; border-color:#77738a; }
+    .season-choice.halloween { background:#30243e; color:#ffab4d; border-color:#86679c; }
+    .season-choice:hover { transform:none; opacity:1; }
+    @keyframes seasonSlide { from { transform:translateX(70px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+    /* Foreground accents on every content card; regular mode stays clean. */
+    .card { position:relative; isolation:isolate; }
+    .card::before,.card::after { content:""; position:absolute; pointer-events:none; display:none; }
+    [data-season="christmas"] .card::before {
+      display:block; top:-12px; right:10px; width:clamp(85px,36%,160px); height:23px;
+      background:linear-gradient(180deg,#fff 12%,#f4faff 55%,#d8e9ef 100%);
+      clip-path:polygon(0 67%,3% 48%,8% 39%,15% 38%,22% 16%,30% 9%,38% 17%,45% 30%,52% 22%,60% 5%,68% 0%,76% 12%,82% 32%,90% 34%,96% 48%,100% 67%,98% 80%,91% 86%,83% 80%,76% 91%,68% 95%,59% 86%,50% 93%,40% 88%,32% 100%,24% 91%,15% 85%,7% 89%,2% 81%);
+    }
+    [data-season="christmas"] .card:nth-child(even)::before { right:auto; left:10px; transform:scaleX(-1); }
+    [data-season="christmas"] .card::after {
+      display:block; bottom:0; right:0; width:46px; height:11px; border-radius:0 0 19px 0;
+      background:radial-gradient(ellipse at 75% 100%,#f4faff 0 57%,transparent 60%),radial-gradient(ellipse at 30% 110%,#dcecf3 0 51%,transparent 54%);
+    }
+    [data-season="new-year"] .card::before { display:block; top:-7px; right:15px; width:17px; height:17px; background:#dfc48c; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+    [data-season="new-year"] .card::after { display:block; top:10px; right:5px; width:6px; height:6px; background:#dfc48c; border-radius:50%; opacity:.65; }
+    [data-season="halloween"] .card::before { display:block; top:0; right:0; width:39px; height:39px; border-radius:0 20px 0 0; background:repeating-radial-gradient(circle at 100% 0%,transparent 0 8px,#b28bd277 9px 10px,transparent 11px 13px),repeating-conic-gradient(from 90deg at 100% 0%,transparent 0 19deg,#b28bd277 20deg 21deg,transparent 22deg 30deg); }
+    .brand-logo { flex-shrink:0; display:block; }
+    @media(prefers-reduced-motion:reduce){.season-choice{animation:none!important;}}
+
+  
+    /* Small striped candy canes, tucked into the snow on alternating cards. */
+    .card-candy-cane { display:none; pointer-events:none; position:absolute; width:30px; height:49px; top:-19px; right:20px; z-index:2; transform:rotate(19deg); filter:drop-shadow(0 2px 2px #0003); }
+    [data-season="christmas"] .card-candy-cane { display:block; }
+    .card:nth-child(even) .card-candy-cane { right:auto; left:20px; transform:rotate(-19deg) scaleX(-1); }
+    @media(max-width:600px) { .card-candy-cane { width:24px; height:39px; top:-15px; } }
+
   </style>
+
 </head>
 
 <body>
+  
+    <!-- Seasonal background -->
+  
+  <div class="seasonal-background" aria-hidden="true">
+  
+    <canvas id="seasonal-canvas"></canvas>
+  
+    <!-- Christmas decorations -->
+  
+    <svg class="season-decoration christmas-decoration top-right"
+         viewBox="0 0 300 300"
+         fill="none">
+  
+      <g stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+  
+        <path d="M150 35
+                 L100 105
+                 L125 100
+                 L75 165
+                 L105 160
+                 L50 235
+                 L250 235
+                 L195 160
+                 L225 165
+                 L175 100
+                 L200 105 Z"/>
+  
+        <path d="M140 235V265H160V235"/>
+  
+        <path d="M150 8V30
+                 M139 19H161
+                 M142 11L158 27
+                 M158 11L142 27"/>
+  
+        <path d="M65 55V85
+                 M50 70H80
+                 M54 59L76 81
+                 M76 59L54 81"/>
+  
+        <path d="M235 90V120
+                 M220 105H250
+                 M224 94L246 116
+                 M246 94L224 116"/>
+  
+        <circle cx="46" cy="153" r="2"/>
+        <circle cx="259" cy="173" r="2"/>
+        <circle cx="203" cy="44" r="2"/>
+  
+      </g>
+  
+    </svg>
+  
+    <svg class="season-decoration christmas-decoration bottom-left"
+         viewBox="0 0 300 300"
+         fill="none">
+  
+      <g stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+  
+        <path d="M150 35
+                 L100 105
+                 L125 100
+                 L75 165
+                 L105 160
+                 L50 235
+                 L250 235
+                 L195 160
+                 L225 165
+                 L175 100
+                 L200 105 Z"/>
+  
+        <path d="M140 235V265H160V235"/>
+  
+        <path d="M235 35V75
+                 M215 55H255
+                 M221 41L249 69
+                 M249 41L221 69"/>
+  
+        <path d="M65 100V130
+                 M50 115H80
+                 M54 104L76 126
+                 M76 104L54 126"/>
+  
+        <circle cx="255" cy="120" r="3"/>
+        <circle cx="80" cy="42" r="2"/>
+  
+      </g>
+  
+    </svg>
+  
+    <!-- New Year decorations -->
+  
+    <svg class="season-decoration newyear-decoration top-right"
+         viewBox="0 0 300 300"
+         fill="none">
+  
+      <g stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round">
+  
+        <path d="M150 130Q140 65 105 30"/>
+        <path d="M150 130Q165 55 205 25"/>
+        <path d="M150 130Q210 70 275 80"/>
+        <path d="M150 130Q225 115 285 155"/>
+        <path d="M150 130Q220 160 240 240"/>
+        <path d="M150 130Q175 190 160 275"/>
+        <path d="M150 130Q120 210 65 245"/>
+        <path d="M150 130Q80 145 20 200"/>
+        <path d="M150 130Q70 95 15 110"/>
+        <path d="M150 130Q95 65 50 60"/>
+  
+        <path d="M150 20V50"/>
+        <path d="M55 155H25"/>
+        <path d="M220 180L250 195"/>
+  
+      </g>
+  
+      <g fill="currentColor">
+  
+        <path d="M238 22L242 35L255 39L242 43
+                 L238 56L234 43L221 39L234 35Z"/>
+  
+        <path d="M65 175L68 185L78 188L68 191
+                 L65 201L62 191L52 188L62 185Z"/>
+  
+        <circle cx="45" cy="35" r="3"/>
+        <circle cx="255" cy="225" r="3"/>
+  
+      </g>
+  
+    </svg>
+  
+    <svg class="season-decoration newyear-decoration bottom-left"
+         viewBox="0 0 300 300"
+         fill="none">
+  
+      <g stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round">
+  
+        <path d="M150 150Q130 65 95 25"/>
+        <path d="M150 150Q165 70 210 35"/>
+        <path d="M150 150Q210 85 280 95"/>
+        <path d="M150 150Q235 135 285 170"/>
+        <path d="M150 150Q220 185 240 260"/>
+        <path d="M150 150Q115 220 65 260"/>
+        <path d="M150 150Q80 170 20 210"/>
+        <path d="M150 150Q70 120 15 120"/>
+  
+      </g>
+  
+      <g fill="currentColor">
+  
+        <path d="M230 45L234 58L247 62L234 66
+                 L230 79L226 66L213 62L226 58Z"/>
+  
+        <circle cx="70" cy="70" r="3"/>
+  
+      </g>
+  
+    </svg>
+  
+    <!-- Halloween decorations -->
+  
+    <svg class="season-decoration halloween-decoration top-right"
+         viewBox="0 0 300 300"
+         fill="none">
+  
+      <g stroke="currentColor"
+         stroke-width="3"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+  
+        <path d="M150 65
+                 C100 25 25 60 25 150
+                 C25 245 95 275 150 245
+                 C205 275 275 245 275 150
+                 C275 60 200 25 150 65Z"/>
+  
+        <path d="M150 65
+                 C80 35 55 250 150 245"/>
+  
+        <path d="M150 65
+                 C220 35 245 250 150 245"/>
+  
+        <path d="M145 62Q125 30 140 12
+                 L165 15Q150 30 160 62"/>
+  
+        <path d="M75 135L105 95L130 135Z"/>
+  
+        <path d="M170 135L195 95L225 135Z"/>
+  
+        <path d="M75 175
+                 L105 190
+                 L125 175
+                 L150 195
+                 L175 175
+                 L195 190
+                 L225 175
+                 Q150 255 75 175Z"/>
+  
+      </g>
+  
+    </svg>
+  
+    <svg class="season-decoration halloween-decoration bottom-left"
+         viewBox="0 0 300 300"
+         fill="none">
+  
+      <g stroke="currentColor"
+         stroke-width="3"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+  
+        <path d="M150 65
+                 C100 25 25 60 25 150
+                 C25 245 95 275 150 245
+                 C205 275 275 245 275 150
+                 C275 60 200 25 150 65Z"/>
+  
+        <path d="M150 65
+                 C80 35 55 250 150 245"/>
+  
+        <path d="M150 65
+                 C220 35 245 250 150 245"/>
+  
+        <path d="M145 62Q125 30 140 12
+                 L165 15Q150 30 160 62"/>
+  
+        <path d="M75 135L105 95L130 135Z"/>
+  
+        <path d="M170 135L195 95L225 135Z"/>
+  
+        <path d="M75 175
+                 L105 190
+                 L125 175
+                 L150 195
+                 L175 175
+                 L195 190
+                 L225 175
+                 Q150 255 75 175Z"/>
+  
+      </g>
+  
+    </svg>
+  
+  </div>
 
-  <!-- SVG icons -->
+  <!-- ==========================================
+       SVG ICONS
+  =========================================== -->
 
   <svg xmlns="http://www.w3.org/2000/svg"
-       style="display:none" aria-hidden="true">
+       width="0"
+       height="0"
+       aria-hidden="true"
+       style="position:absolute;overflow:hidden">
 
     <symbol id="i-sun" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="4"/>
-      <path d="M12 2v2m0 16v2M2 12h2m16 0h2
-        M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42
+               M17.65 17.65l1.42 1.42M2 12h2M20 12h2
+               M4.93 19.07l1.42-1.42
+               M17.65 6.35l1.42-1.42"/>
     </symbol>
 
     <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1
-        9 9 0 1 0 20.9 13.3Z"/>
+      <path d="M20.98 13A9 9 0 0 1 11 3.02
+               9 9 0 1 0 20.98 13Z"/>
     </symbol>
 
     <symbol id="i-download" viewBox="0 0 24 24">
-      <path d="M12 3v12m-5-5 5 5 5-5
-        M4 16v4h16v-4"/>
+      <path d="M12 3v12"/>
+      <path d="m7 10 5 5 5-5"/>
+      <path d="M4 16v3a2 2 0 0 0 2 2h12
+               a2 2 0 0 0 2-2v-3"/>
     </symbol>
 
     <symbol id="i-list" viewBox="0 0 24 24">
-      <rect x="4" y="3" width="16" height="18" rx="2"/>
-      <path d="M8 8h1m3 0h4M8 12h1m3 0h4
-        M8 16h1m3 0h4"/>
+      <rect x="4" y="4" width="16" height="16"
+            rx="3"/>
+      <path d="M9 8h7M9 12h7M9 16h7"/>
+      <path d="M7 8h.01M7 12h.01M7 16h.01"/>
     </symbol>
 
     <symbol id="i-chart" viewBox="0 0 24 24">
-      <path d="M12 3v9h9A9 9 0 0 0 12 3Z"/>
-      <path d="M9 3.5A9 9 0 1 0 20.5 15H9Z"/>
+      <path d="M3 3v18h18"/>
+      <path d="M7 16v-5M12 16V6M17 16V9"/>
     </symbol>
 
     <symbol id="i-search" viewBox="0 0 24 24">
-      <circle cx="10.5" cy="10.5" r="6.5"/>
-      <path d="m16 16 5 5"/>
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-4-4"/>
     </symbol>
 
     <symbol id="i-copy" viewBox="0 0 24 24">
-      <rect x="8" y="7" width="12" height="14" rx="2"/>
-      <path d="M16 7V3H4v14h4"/>
+      <rect x="8" y="8" width="13" height="13"
+            rx="2"/>
+      <path d="M16 5V4a1 1 0 0 0-1-1H4
+               a1 1 0 0 0-1 1v11
+               a1 1 0 0 0 1 1h1"/>
     </symbol>
 
     <symbol id="i-folder" viewBox="0 0 24 24">
-      <path d="M3 6h7l2 3h9v11H3Z"/>
+      <path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6
+               a2 2 0 0 1 2 2v10
+               a2 2 0 0 1-2 2H5
+               a2 2 0 0 1-2-2Z"/>
+      <path d="M3 9h18"/>
+    </symbol>
+
+    <symbol id="i-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6"/>
+    </symbol>
+
+    <symbol id="i-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
     </symbol>
 
   </svg>
 
-  <!-- Navigation -->
+  <!-- ==========================================
+       NAVIGATION
+  =========================================== -->
 
   <header>
+
     <nav class="navbar container">
 
       <a class="brand" href="#home">
+
         <img class="brand-logo"
              src="./assets/logo.png"
-             alt=""
-             onerror="this.hidden=true">
+             alt="Assignment Tracker logo"
+             onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://raw.githubusercontent.com/franceul/assignment-tracker-updates/main/assets/logo.png';}else{this.onerror=null;this.src='./assets/logo.png';}">
+
         Assignment Tracker
+
       </a>
 
       <div class="nav-right">
 
         <div class="nav-links">
+
           <a href="#features">Features</a>
+
           <a href="#latest">Release notes</a>
+
           <a href="#statistics">Downloads</a>
+
           <a href="#guide">Update guide</a>
+
         </div>
 
         <button class="theme-toggle"
                 id="theme-toggle"
+                type="button"
                 aria-label="Switch website theme">
-          <svg class="icon">
+
+          <svg class="icon" aria-hidden="true">
             <use id="theme-icon" href="#i-sun"/>
           </svg>
+
         </button>
 
       </div>
+
     </nav>
+
   </header>
 
   <main id="home">
 
-    <!-- Hero -->
+    <!-- ==========================================
+         HERO
+    =========================================== -->
 
     <div class="hero">
+
       <div class="container hero-grid">
 
         <div class="hero-copy">
 
           <div class="eyebrow">
+
             <span class="eyebrow-dot"></span>
+
             <span id="showcase-status">
-              Latest release · v2.3.2
+              Assignment Tracker for Android
             </span>
+
           </div>
 
           <h1>
@@ -827,10 +1593,12 @@
           </h1>
 
           <p class="hero-description">
+
             Take control of your schoolwork.
             Organize assignments, manage deadlines,
             and track your progress in one simple,
             thoughtfully designed Android app.
+
           </p>
 
           <div class="hero-actions">
@@ -839,132 +1607,202 @@
                id="hero-download"
                href="https://github.com/franceul/assignment-tracker-updates/releases/latest">
 
-              <svg class="icon">
+              <svg class="icon" aria-hidden="true">
                 <use href="#i-download"/>
               </svg>
 
-              Download for Android
+              <span id="hero-download-text">
+                Download for Android
+              </span>
+
             </a>
 
             <a class="btn btn-secondary"
                href="#features">
+
               Explore features
+
             </a>
 
           </div>
 
           <p class="hero-note">
+
             Free to download · Android APK ·
             Latest release:
-            <span id="hero-version">2.3.2</span>
+            <span id="hero-version">Checking...</span>
+
           </p>
 
         </div>
 
-        <!-- Interactive app previews -->
+        <!-- ==========================================
+             INTERACTIVE APP PREVIEWS
+        =========================================== -->
 
-        <div class="preview">
+        <div class="preview"
+             role="region"
+             aria-label="Assignment Tracker screenshots">
 
-          <div class="preview-stage" id="preview-stage">
+          <div class="preview-stage"
+               id="preview-stage">
 
-            <button class="phone left"
-                    data-version="0"
-                    aria-label="Preview version 2.1">
-
-              <img src="./assets/v2.1.jpg"
-                   alt="Assignment Tracker v2.1"
-                   onerror="showFallback(this, '2.1')">
-            </button>
+            <!-- Version 2.2 -->
 
             <button class="phone right"
-                    data-version="1"
+                    type="button"
+                    data-version="0"
                     aria-label="Preview version 2.2">
 
               <img src="./assets/v2.2.jpg"
                    alt="Assignment Tracker v2.2"
-                   onerror="showFallback(this, '2.2')">
+                   data-fallback-version="2.2">
+
             </button>
 
-            <button class="phone center"
-                    data-version="2"
+            <!-- Version 2.3.2 -->
+
+            <button class="phone left"
+                    type="button"
+                    data-version="1"
                     aria-label="Preview version 2.3.2">
+
+              <img src="./assets/v2.3.2.jpg"
+                   alt="Assignment Tracker v2.3.2"
+                   data-fallback-version="2.3.2">
+
+            </button>
+
+            <!-- Version 2.4.2 -->
+
+            <button class="phone center"
+                    type="button"
+                    data-version="2"
+                    aria-label="Preview version 2.4.2">
 
               <img id="current-preview"
                    src="./assets/v2.3-dark.jpg"
-                   alt="Assignment Tracker v2.3.2 dark mode"
-                   onerror="showFallback(this, '2.3.2')">
+                   alt="Assignment Tracker v2.4.2">
+
             </button>
 
           </div>
+
+          <!-- Carousel navigation -->
 
           <div class="preview-controls">
 
             <button class="carousel-arrow"
                     id="previous-version"
+                    type="button"
                     aria-label="Previous version">
-              &#8249;
+
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-left"/>
+              </svg>
+
             </button>
 
             <div class="preview-version"
                  aria-live="polite">
 
               <strong id="preview-version">
-                Version 2.3.2
+                Version 2.4.2
               </strong>
 
               <span id="preview-caption">
-                A redesigned experience
+                Seasonal appearances
               </span>
 
             </div>
 
             <button class="carousel-arrow"
                     id="next-version"
+                    type="button"
                     aria-label="Next version">
-              &#8250;
+
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-right"/>
+              </svg>
+
             </button>
 
           </div>
+
+          <!-- Version selector -->
 
           <div class="version-tabs">
 
             <button class="version-tab"
+                    type="button"
                     data-select="0"
-                    aria-pressed="false">v2.1</button>
+                    aria-pressed="false">
+
+              v2.2
+
+            </button>
 
             <button class="version-tab"
+                    type="button"
                     data-select="1"
-                    aria-pressed="false">v2.2</button>
+                    aria-pressed="false">
+
+              v2.3.2
+
+            </button>
 
             <button class="version-tab"
+                    type="button"
                     data-select="2"
-                    aria-pressed="true">v2.3.2</button>
+                    aria-pressed="true">
+
+              v2.4.2
+
+            </button>
 
           </div>
 
-          <div class="preview-theme">
+          <!-- App-only seasonal previews -->
+          <div class="season-picker" id="season-picker" aria-label="App seasonal appearances" hidden>
+            <div class="season-picker-inner" id="season-buttons"></div>
+          </div>
+          <!-- Preview theme -->
+
+          <div class="preview-theme"
+               id="preview-theme">
 
             <span>Preview theme:</span>
 
             <button id="preview-light"
+                    type="button"
                     aria-pressed="false">
+
               Light
+
             </button>
 
             <button id="preview-dark"
+                    type="button"
                     aria-pressed="true">
+
               Dark
+
             </button>
 
           </div>
 
         </div>
+
       </div>
+
     </div>
 
-    <!-- Features -->
+    <!-- ==========================================
+         FEATURES
+    =========================================== -->
 
     <section id="features">
+
       <div class="container">
 
         <div class="section-heading">
@@ -973,7 +1811,9 @@
             Built for students
           </span>
 
-          <h2>Everything you need to stay on track.</h2>
+          <h2>
+            Everything you need to stay on track.
+          </h2>
 
           <p>
             Less time managing schoolwork.
@@ -985,120 +1825,140 @@
         <div class="feature-grid">
 
           <article class="card feature-card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="feature-icon">
-              <svg class="icon">
+
+              <svg class="icon" aria-hidden="true">
                 <use href="#i-list"/>
               </svg>
+
             </div>
 
             <h3>Organize assignments</h3>
 
             <p>
-              Manage assignments, subjects, deadlines,
-              and progress from a single organized
-              workspace.
+              Keep your assignments, subjects,
+              deadlines, and completion status
+              organized in one place.
             </p>
 
           </article>
 
           <article class="card feature-card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="feature-icon">
-              <svg class="icon">
+
+              <svg class="icon" aria-hidden="true">
                 <use href="#i-chart"/>
               </svg>
+
             </div>
 
             <h3>Visualize your progress</h3>
 
             <p>
-              Understand your workload at a glance.
-              Choose between an interactive-looking
-              pie chart dashboard and a traditional
-              block layout.
+              See completed, overdue, and remaining
+              assignments with a customizable dashboard.
             </p>
 
           </article>
 
           <article class="card feature-card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="feature-icon">
-              <svg class="icon">
+
+              <svg class="icon" aria-hidden="true">
                 <use href="#i-search"/>
               </svg>
+
             </div>
 
             <h3>Find what matters</h3>
 
             <p>
-              Search and filter assignments by
-              subject, status, and assignment view.
-              Focus on the tasks that need your attention.
+              Quickly search, sort, and filter
+              assignments by subject and status.
             </p>
 
           </article>
 
           <article class="card feature-card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="feature-icon">
-              <svg class="icon">
+
+              <svg class="icon" aria-hidden="true">
                 <use href="#i-copy"/>
               </svg>
+
             </div>
 
             <h3>Share your assignments</h3>
 
             <p>
-              Copy assignment lists to your clipboard
-              for convenient sharing, group planning,
-              and personal reminders.
+              Copy assignment information and share
+              important details with your classmates.
             </p>
 
           </article>
 
           <article class="card feature-card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="feature-icon">
-              <svg class="icon">
+
+              <svg class="icon" aria-hidden="true">
                 <use href="#i-folder"/>
               </svg>
+
             </div>
 
             <h3>Keep your data safe</h3>
 
             <p>
-              Create local backups of your assignments
-              and restore them when necessary.
+              Export your assignments as a backup
+              and import them whenever you need
+              to restore your data.
             </p>
 
           </article>
 
           <article class="card feature-card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="feature-icon">
-              <svg class="icon">
+
+              <svg class="icon" aria-hidden="true">
                 <use href="#i-moon"/>
               </svg>
+
             </div>
 
             <h3>Make it yours</h3>
 
             <p>
-              Choose between refined light and dark
-              themes for a comfortable experience
-              throughout the day.
+              Choose between light and dark modes
+              and personalize your experience with
+              seasonal appearances.
             </p>
 
           </article>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- Release center -->
+    <!-- ==========================================
+         RELEASE CENTER
+    =========================================== -->
 
     <section id="latest">
+
       <div class="container">
 
         <div class="section-heading">
@@ -1118,73 +1978,71 @@
 
         <div class="release-grid">
 
+          <!-- Download card -->
+
           <article class="card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="release-top">
 
               <span class="label">
-                Latest published version
+                Latest Android version
               </span>
 
               <span class="release-status"
                     id="release-status">
-                Available
+
+                Checking...
+
               </span>
 
             </div>
 
             <div class="version" id="version">
-              v2.3.2
+              —
             </div>
 
             <p>
-              Download the latest version of
-              Assignment Tracker for Android.
+              Get the latest version of Assignment
+              Tracker for Android.
             </p>
 
             <a class="btn btn-primary release-download"
                id="download"
                href="https://github.com/franceul/assignment-tracker-updates/releases/latest">
-              Download APK v2.3.2
+
+              <svg class="icon" aria-hidden="true">
+                <use href="#i-download"/>
+              </svg>
+
+              <span id="download-text">
+                View GitHub Releases
+              </span>
+
             </a>
 
-            <p>
+            <p class="label">
+
               Back up your assignments before updating.
               Install the new APK over your existing
               app without uninstalling it.
+
             </p>
 
           </article>
 
+          <!-- Release notes -->
+
           <article class="card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <h3>Release notes</h3>
 
-            <ul class="changelog" id="release-notes">
+            <ul class="changelog"
+                id="release-notes">
 
               <li>
-                <span class="check">✓</span>
-                Redesigned Home and Settings pages
-              </li>
-
-              <li>
-                <span class="check">✓</span>
-                Refined light and dark themes
-              </li>
-
-              <li>
-                <span class="check">✓</span>
-                Customizable dashboard styles
-              </li>
-
-              <li>
-                <span class="check">✓</span>
-                Improved assignment cards
-              </li>
-
-              <li>
-                <span class="check">✓</span>
-                General usability improvements
+                Loading release information...
               </li>
 
             </ul>
@@ -1192,15 +2050,21 @@
           </article>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- Download statistics -->
+    <!-- ==========================================
+         DOWNLOAD STATISTICS
+    =========================================== -->
 
     <section id="statistics">
+
       <div class="container">
 
         <div class="card statistics-card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
           <div>
 
@@ -1211,7 +2075,9 @@
             <h2>Growing together.</h2>
 
             <p id="download-count-note">
+
               Loading GitHub download statistics...
+
             </p>
 
           </div>
@@ -1221,7 +2087,9 @@
             <div class="download-number"
                  id="download-count"
                  aria-live="polite">
+
               —
+
             </div>
 
             <div class="label">
@@ -1231,12 +2099,17 @@
           </div>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- Update guide -->
+    <!-- ==========================================
+         UPDATE GUIDE
+    =========================================== -->
 
     <section id="guide">
+
       <div class="container">
 
         <div class="section-heading">
@@ -1257,63 +2130,83 @@
         <div class="guide-grid">
 
           <article class="card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="step-number">01</div>
 
             <h3>Check for updates</h3>
 
             <p>
+
               Open Assignment Tracker and select
-              <strong>Settings → Check for updates.</strong>
+              <strong>
+                Settings → Check for updates.
+              </strong>
+
             </p>
 
             <p>
+
               On older versions, the update button
               may be located on the Home page.
               Follow the instructions to access
               the latest release.
+
             </p>
 
           </article>
 
           <article class="card">
+          <svg class="card-candy-cane" aria-hidden="true" focusable="false" viewBox="0 0 30 49" fill="none"><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#d5e2e4" stroke-width="9" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><path d="M7 17V13a9 9 0 0 1 18 0v31" stroke="#c83e49" stroke-width="7" stroke-dasharray="4 6"/><path d="M5 14a9 9 0 0 1 16-7" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/></svg>
 
             <div class="step-number">02</div>
 
             <h3>Install the latest APK</h3>
 
             <p>
+
               Download the latest APK from this website.
               Android may ask you to allow installation
               from your browser or file manager.
+
             </p>
 
             <p>
+
               Back up your assignments first.
               Install the compatible update without
               uninstalling your existing app.
+
             </p>
 
           </article>
 
         </div>
+
       </div>
+
     </section>
 
   </main>
 
-  <!-- Footer -->
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
 
   <footer>
+
     <div class="container footer-content">
 
       <div>
 
         <strong>Assignment Tracker</strong>
 
-        <p>Stay organized. Finish on time.</p>
+        <p>
 
-        <p>&copy; 2026 Assignment Tracker.</p>
+          &copy; <span id="current-year">2026</span>
+          Assignment Tracker.
+
+        </p>
 
       </div>
 
@@ -1322,25 +2215,117 @@
         <a href="https://github.com/franceul/assignment-tracker-updates/releases"
            target="_blank"
            rel="noopener noreferrer">
-          GitHub Releases
+
+          GitHub releases
+
         </a>
 
         <a href="https://www.facebook.com/profile.php?id=61595781676395"
            target="_blank"
            rel="noopener noreferrer">
+
           Facebook
+
         </a>
 
       </div>
 
     </div>
+
   </footer>
 
   <script>
 
+    /* ==========================================
+       GENERAL CONFIGURATION
+    ========================================== */
+
     const $ = id => document.getElementById(id);
 
-    /* Missing screenshot fallback */
+    const GITHUB_RELEASES =
+      "https://github.com/franceul/" +
+      "assignment-tracker-updates/releases";
+
+    const GITHUB_API =
+      "https://api.github.com/repos/franceul/" +
+      "assignment-tracker-updates/releases";
+
+    const PREVIEW_VERSION = "2.4.2";
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    /* ==========================================
+       AUTOMATIC SEASONAL DETECTION
+
+       October 15 - November 5
+       Halloween Edition
+
+       December 1 - December 29
+       Christmas Edition
+
+       December 30 - January 15
+       New Year Edition
+
+       Remaining dates
+       Regular Edition
+    ========================================== */
+
+    function getSeasonalEdition(date = new Date()) {
+
+      const month = date.getMonth() + 1;
+
+      const day = date.getDate();
+
+      const currentDate = month * 100 + day;
+
+      /* Halloween */
+
+      if (
+        currentDate >= 1015 &&
+        currentDate <= 1105
+      ) {
+
+        return {
+          name: "Halloween Edition",
+          file: "halloween"
+        };
+
+      }
+
+      /* Christmas */
+
+      if (
+        currentDate >= 1201 &&
+        currentDate < 1230
+      ) {
+
+        return {
+          name: "Christmas Edition",
+          file: "christmas"
+        };
+
+      }
+
+      /* New Year */
+      if (currentDate >= 1230 || currentDate <= 115) {
+        return {name: "New Year Edition", file: "new-year"};
+      }
+      return {name: "Regular Edition", file: "regular"};
+
+    }
+
+    let currentEdition = getSeasonalEdition();
+    let appEdition = currentEdition;
+    let appEditionManual = false;
+
+        document.documentElement.dataset.season =
+          currentEdition.file;
+
+    /* ==========================================
+       SCREENSHOT FALLBACK
+    ========================================== */
 
     function showFallback(image, version) {
 
@@ -1366,12 +2351,46 @@
         block.className = "mock-block";
 
         fallback.appendChild(block);
+
       }
 
       image.replaceWith(fallback);
+
     }
 
-    /* Theme management */
+    /* Handle missing older screenshots */
+
+    document.querySelectorAll("[data-fallback-version]")
+      .forEach(image => {
+
+        const handleError = () => {
+
+          if (!image.isConnected) return;
+
+          showFallback(
+            image,
+            image.dataset.fallbackVersion
+          );
+
+        };
+
+        image.addEventListener(
+          "error",
+          handleError,
+          { once: true }
+        );
+
+        if (image.complete && !image.naturalWidth) {
+
+          handleError();
+
+        }
+
+      });
+
+    /* ==========================================
+       WEBSITE THEME MANAGEMENT
+    ========================================== */
 
     let previewTheme = "dark";
 
@@ -1400,99 +2419,276 @@
         );
 
       try {
-        localStorage.setItem("website-theme", theme);
+
+        localStorage.setItem(
+          "website-theme",
+          theme
+        );
+
       } catch {}
 
-      setPreviewTheme(theme);
+
     }
+
+    $("theme-toggle").addEventListener("click", () => {
+
+      const theme =
+        document.documentElement.dataset.theme;
+
+      setTheme(
+        theme === "dark" ? "light" : "dark"
+      );
+
+    });
+
+    /* ==========================================
+       SEASONAL SCREENSHOT MANAGEMENT
+    ========================================== */
+
+    let previewRequest = 0;
 
     function setPreviewTheme(theme) {
 
-      previewTheme = theme;
+      previewTheme =
+        theme === "light" ? "light" : "dark";
+
+      const request = ++previewRequest;
 
       const phone = document.querySelector(
         '.phone[data-version="2"]'
       );
 
-      let image = phone.querySelector("img");
+      const edition = appEdition;
 
-      if (!image) {
+      const seasonalImage =
+        "./assets/" +
+        (edition.file === "regular" ? "v2.3" : edition.file) +
+        "-" +
+        previewTheme +
+        ".jpg";
 
-        image = document.createElement("img");
+      const fallbackImage =
+        "./assets/v2.3-" +
+        previewTheme +
+        ".jpg";
 
-        image.id = "current-preview";
-
-        phone.replaceChildren(image);
-      }
-
-      image.onerror = function() {
-        showFallback(this, "2.3.2");
-      };
-
-      image.src = "./assets/v2.3-" + theme + ".jpg";
-
-      image.alt =
-        "Assignment Tracker v2.3.2 in " +
-        theme + " mode";
+      const modeLabel =
+        previewTheme === "light"
+          ? "Light"
+          : "Dark";
 
       $("preview-light").setAttribute(
         "aria-pressed",
-        String(theme === "light")
+        String(previewTheme === "light")
       );
 
       $("preview-dark").setAttribute(
         "aria-pressed",
-        String(theme === "dark")
+        String(previewTheme === "dark")
       );
+
+      function loadScreenshot(source, isFallback) {
+
+        const preload = new Image();
+
+        preload.onload = () => {
+
+          /* Ignore outdated image requests */
+
+          if (request !== previewRequest) return;
+
+          let image = phone.querySelector("img");
+
+          if (!image) {
+
+            image = document.createElement("img");
+
+            image.id = "current-preview";
+
+            phone.replaceChildren(image);
+
+          }
+
+          image.src = source;
+
+          image.alt = isFallback
+
+            ? "Assignment Tracker v2.3 in " +
+              previewTheme +
+              " mode"
+
+            : "Assignment Tracker v" +
+              PREVIEW_VERSION +
+              " — " +
+              edition.name +
+              " in " +
+              previewTheme +
+              " mode";
+
+          versions[2].caption = isFallback
+
+            ? "v2.3 preview · " + modeLabel
+
+            : edition.name;
+
+          if (selectedVersion === 2) {
+
+            $("preview-caption").textContent =
+              versions[2].caption;
+
+          }
+
+          /* Subtle screenshot transition */
+
+          if (!reducedMotion.matches) {
+
+            image.classList.remove(
+              "preview-image-enter"
+            );
+
+            void image.offsetWidth;
+
+            image.classList.add(
+              "preview-image-enter"
+            );
+
+          }
+
+        };
+
+        preload.onerror = () => {
+
+          if (request !== previewRequest) return;
+
+          /* Fall back to existing v2.3 screenshots */
+
+          if (!isFallback) {
+
+            loadScreenshot(
+              fallbackImage,
+              true
+            );
+
+            return;
+
+          }
+
+          let image = phone.querySelector("img");
+
+          if (!image) {
+
+            image = document.createElement("img");
+
+            phone.replaceChildren(image);
+
+          }
+
+          showFallback(
+            image,
+            PREVIEW_VERSION
+          );
+
+          versions[2].caption =
+            "Preview unavailable";
+
+          if (selectedVersion === 2) {
+
+            $("preview-caption").textContent =
+              versions[2].caption;
+
+          }
+
+        };
+
+        preload.src = source;
+
+      }
+
+      loadScreenshot(
+        seasonalImage,
+        false
+      );
+
     }
 
-    $("theme-toggle").addEventListener("click", () => {
+    $("preview-light").addEventListener(
+      "click",
 
-      const current =
-        document.documentElement.dataset.theme;
+      () => {
 
-      setTheme(
-        current === "dark" ? "light" : "dark"
-      );
-    });
+        setPreviewTheme("light");
 
-    $("preview-light").addEventListener("click", () => {
+      }
+    );
 
-      selectVersion(2);
+    $("preview-dark").addEventListener(
+      "click",
 
-      setPreviewTheme("light");
-    });
+      () => {
 
-    $("preview-dark").addEventListener("click", () => {
+        setPreviewTheme("dark");
 
-      selectVersion(2);
+      }
+    );
 
-      setPreviewTheme("dark");
-    });
-
-    /* Interactive carousel */
+    /* ==========================================
+       INTERACTIVE CAROUSEL
+    ========================================== */
 
     const versions = [
-      {
-        name: "Version 2.1",
-        caption: "An earlier generation"
-      },
+
       {
         name: "Version 2.2",
-        caption: "A step forward"
+        caption: "An earlier generation"
       },
+
       {
         name: "Version 2.3.2",
-        caption: "A redesigned experience"
+        caption: "A step forward"
+      },
+
+      {
+        name: "Version " + PREVIEW_VERSION,
+        caption: currentEdition.name
       }
+
     ];
+
+
+    const appEditions = [
+      {file: "regular", name: "Regular Edition", label: "Regular", symbol: "○"},
+      {file: "christmas", name: "Christmas Edition", label: "Christmas", symbol: "❄"},
+      {file: "new-year", name: "New Year Edition", label: "New Year", symbol: "✦"},
+      {file: "halloween", name: "Halloween Edition", label: "Halloween", symbol: "☾"}
+    ];
+    function renderSeasonButtons() {
+      const container = $("season-buttons");
+      container.replaceChildren();
+      appEditions.filter(e => e.file !== appEdition.file).forEach((edition, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "season-choice " + edition.file;
+        button.style.setProperty("--delay", `${index * 65}ms`);
+        button.textContent = edition.symbol + "  " + edition.label;
+        button.setAttribute("aria-label", "Preview " + edition.name);
+        button.addEventListener("click", () => {
+          appEdition = edition;
+          appEditionManual = true;
+          setPreviewTheme(previewTheme);
+          renderSeasonButtons();
+          container.querySelector("button")?.focus({preventScroll:true});
+        });
+        container.append(button);
+      });
+    }
 
     let selectedVersion = 2;
 
     function selectVersion(index) {
 
       selectedVersion =
-        (index + versions.length) % versions.length;
+        ((index % versions.length) + versions.length)
+        % versions.length;
 
       const previous =
         (selectedVersion + versions.length - 1)
@@ -1501,26 +2697,34 @@
       document.querySelectorAll(".phone")
         .forEach(phone => {
 
-          const version = Number(phone.dataset.version);
+          const version =
+            Number(phone.dataset.version);
 
           phone.classList.remove(
-            "left", "right", "center"
+            "left",
+            "center",
+            "right"
           );
 
           if (version === selectedVersion) {
 
             phone.classList.add("center");
 
-            phone.setAttribute("aria-current", "true");
+          } else if (version === previous) {
+
+            phone.classList.add("left");
 
           } else {
 
-            phone.classList.add(
-              version === previous ? "left" : "right"
-            );
+            phone.classList.add("right");
 
-            phone.removeAttribute("aria-current");
           }
+
+          phone.setAttribute(
+            "aria-current",
+            String(version === selectedVersion)
+          );
+
         });
 
       document.querySelectorAll(".version-tab")
@@ -1529,9 +2733,11 @@
           tab.setAttribute(
             "aria-pressed",
             String(
-              Number(tab.dataset.select) === selectedVersion
+              Number(tab.dataset.select) ===
+              selectedVersion
             )
           );
+
         });
 
       $("preview-version").textContent =
@@ -1539,164 +2745,347 @@
 
       $("preview-caption").textContent =
         versions[selectedVersion].caption;
+
+      /* Only the latest preview supports theme switching */
+
+      $("preview-theme").hidden = selectedVersion !== 2;
+      $("season-picker").hidden = selectedVersion !== 2;
+      if (selectedVersion === 2) renderSeasonButtons();
+
     }
+
+    /* Select by clicking a phone */
 
     document.querySelectorAll(".phone")
       .forEach(phone => {
 
         phone.addEventListener("click", () => {
 
-          selectVersion(Number(phone.dataset.version));
+          selectVersion(
+            Number(phone.dataset.version)
+          );
+
         });
+
       });
+
+    /* Select by version tab */
 
     document.querySelectorAll(".version-tab")
       .forEach(tab => {
 
         tab.addEventListener("click", () => {
 
-          selectVersion(Number(tab.dataset.select));
+          selectVersion(
+            Number(tab.dataset.select)
+          );
+
         });
+
       });
 
-    $("previous-version").addEventListener("click", () => {
+    /* Previous version */
 
-      selectVersion(selectedVersion - 1);
-    });
+    $("previous-version").addEventListener(
+      "click",
 
-    $("next-version").addEventListener("click", () => {
+      () => {
 
-      selectVersion(selectedVersion + 1);
-    });
+        selectVersion(selectedVersion - 1);
 
-    /* Swipe support */
+      }
+    );
+
+    /* Next version */
+
+    $("next-version").addEventListener(
+      "click",
+
+      () => {
+
+        selectVersion(selectedVersion + 1);
+
+      }
+    );
+
+    /* Keyboard support */
+
+    $("preview-stage").addEventListener(
+      "keydown",
+
+      event => {
+
+        if (event.key === "ArrowLeft") {
+
+          event.preventDefault();
+
+          selectVersion(selectedVersion - 1);
+
+        }
+
+        if (event.key === "ArrowRight") {
+
+          event.preventDefault();
+
+          selectVersion(selectedVersion + 1);
+
+        }
+
+      }
+    );
+
+    /* ==========================================
+       SWIPE SUPPORT
+    ========================================== */
 
     let touchStart = null;
 
+    let touchStartY = null;
+
     $("preview-stage").addEventListener(
       "touchstart",
+
       event => {
 
-        touchStart = event.changedTouches[0].clientX;
+        touchStart =
+          event.changedTouches[0].clientX;
+
+        touchStartY =
+          event.changedTouches[0].clientY;
 
       },
+
       { passive: true }
     );
 
     $("preview-stage").addEventListener(
       "touchend",
+
       event => {
 
         if (touchStart === null) return;
 
         const distance =
-          event.changedTouches[0].clientX - touchStart;
+          event.changedTouches[0].clientX -
+          touchStart;
 
-        if (Math.abs(distance) > 45) {
+        const verticalDistance =
+          event.changedTouches[0].clientY -
+          touchStartY;
+
+        if (
+          Math.abs(distance) > 45 &&
+          Math.abs(distance) > Math.abs(verticalDistance)
+        ) {
 
           selectVersion(
-            selectedVersion + (distance < 0 ? 1 : -1)
+            selectedVersion +
+            (distance < 0 ? 1 : -1)
           );
+
         }
 
         touchStart = null;
 
+        touchStartY = null;
+
       },
+
       { passive: true }
     );
 
-    /* Published release information */
+    $("preview-stage").addEventListener(
+      "touchcancel",
+
+      () => {
+
+        touchStart = null;
+
+        touchStartY = null;
+
+      },
+
+      { passive: true }
+    );
+
+    /* ==========================================
+       AUTOMATIC SEASONAL REFRESH
+
+       Checks the local date when the website
+       becomes visible and at midnight.
+    ========================================== */
+
+    let midnightTimer;
+
+    function refreshSeasonalEdition() {
+
+      const newEdition = getSeasonalEdition();
+
+      if (newEdition.file !== currentEdition.file) {
+
+        currentEdition = newEdition;
+
+        document.documentElement.dataset.season = currentEdition.file;
+
+        if (!appEditionManual) {
+          appEdition = currentEdition;
+          setPreviewTheme(previewTheme);
+          renderSeasonButtons();
+        }
+
+      }
+
+      $("current-year").textContent =
+        new Date().getFullYear();
+
+    }
+
+    function scheduleMidnightCheck() {
+
+      clearTimeout(midnightTimer);
+
+      const now = new Date();
+
+      const nextMidnight = new Date(
+
+        now.getFullYear(),
+
+        now.getMonth(),
+
+        now.getDate() + 1,
+
+        0, 0, 0, 0
+
+      );
+
+      const delay =
+        nextMidnight.getTime() -
+        now.getTime();
+
+      midnightTimer = setTimeout(() => {
+
+        refreshSeasonalEdition();
+
+        scheduleMidnightCheck();
+
+      }, delay);
+
+    }
+
+    document.addEventListener(
+      "visibilitychange",
+
+      () => {
+
+        if (!document.hidden) {
+
+          refreshSeasonalEdition();
+
+          scheduleMidnightCheck();
+
+        }
+
+      }
+    );
+
+    /* ==========================================
+       V2.4.2 DEFAULT RELEASE NOTES
+    ========================================== */
+
+    const releaseNotes242 = [
+
+      "Introduced Christmas, New Year, and Halloween appearances.",
+
+      "Added seasonal backgrounds and launch screens.",
+
+      "Added appearance customization in Settings.",
+
+      "Introduced themed light and dark color palettes.",
+
+      "Added smooth transitions between appearances."
+
+    ];
+
+    /* ==========================================
+       RELEASE NOTES RENDERING
+    ========================================== */
+
+    function renderReleaseNotes(notes) {
+
+      const list = $("release-notes");
+
+      list.replaceChildren();
+
+      if (Array.isArray(notes)) {
+
+        notes.forEach(note => {
+
+          if (
+            typeof note !== "string" ||
+            !note.trim()
+          ) {
+            return;
+          }
+
+          const li = document.createElement("li");
+
+          const check = document.createElement("span");
+
+          const text = document.createElement("span");
+
+          check.className = "check";
+
+          check.textContent = "✓";
+
+          check.setAttribute("aria-hidden", "true");
+
+          text.textContent = note;
+
+          li.append(check, text);
+
+          list.appendChild(li);
+
+        });
+
+      }
+
+      if (!list.children.length) {
+
+        const li = document.createElement("li");
+
+        li.textContent =
+          "No release notes provided.";
+
+        list.appendChild(li);
+
+      }
+
+    }
+
+    /* ==========================================
+       LOAD PUBLISHED RELEASE INFORMATION
+    ========================================== */
 
     async function loadLatestRelease() {
-
       try {
-
-        const response = await fetch(
-          "./version.json?t=" + Date.now(),
-          { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-
-          throw new Error("Release information unavailable");
-        }
-
+        const response = await fetch(GITHUB_API + "/latest", {cache:"no-store", signal: AbortSignal.timeout(10000)});
+        if (!response.ok) throw new Error("GitHub release unavailable");
         const data = await response.json();
-
-        const version = String(data.latestVersion || "")
-          .trim()
-          .replace(/^v/i, "");
-
-        if (!/^\d+(\.\d+)*$/.test(version)) {
-
-          throw new Error("Invalid version number");
-        }
-
-        const apkUrl = new URL(data.apkUrl);
-
-        if (apkUrl.protocol !== "https:") {
-
-          throw new Error("Invalid download URL");
-        }
-
+        const version = String(data.tag_name || "").trim().replace(/^v/i, "");
+        if (!/^\d+(\.\d+)*$/.test(version)) throw new Error("Invalid release tag");
+        const asset = (data.assets || []).find(a => /\.apk$/i.test(a.name || ""));
+        const releaseUrl = GITHUB_RELEASES + "/latest";
+        const apkUrl = asset ? new URL(asset.browser_download_url) : null;
+        if (apkUrl && (apkUrl.origin !== "https://github.com" || !apkUrl.pathname.startsWith("/franceul/assignment-tracker-updates/releases/download/"))) throw new Error("Invalid APK URL");
         $("version").textContent = "v" + version;
-
         $("hero-version").textContent = version;
-
-        $("showcase-status").textContent =
-          "Latest release · v" + version;
-
-        $("download").href = apkUrl.href;
-
-        $("hero-download").href = apkUrl.href;
-
-        $("download").textContent =
-          "Download APK v" + version;
-
-        $("release-status").textContent = "Available";
-
-        /* Load release notes safely */
-
-        if (Array.isArray(data.releaseNotes)) {
-
-          const notes = $("release-notes");
-
-          notes.replaceChildren();
-
-          data.releaseNotes.forEach(note => {
-
-            if (
-              typeof note !== "string" ||
-              !note.trim()
-            ) return;
-
-            const li = document.createElement("li");
-
-            const check = document.createElement("span");
-
-            const text = document.createElement("span");
-
-            check.className = "check";
-
-            check.textContent = "✓";
-
-            text.textContent = note;
-
-            li.append(check, text);
-
-            notes.appendChild(li);
-          });
-
-          if (!notes.children.length) {
-
-            const li = document.createElement("li");
-
-            li.textContent = "No release notes provided.";
-
-            notes.appendChild(li);
-          }
-        }
-
+        $("showcase-status").textContent = "Latest release · v" + version;
+        $("download").href = $("hero-download").href = apkUrl ? apkUrl.href : releaseUrl;
+        $("download-text").textContent = apkUrl ? "Download APK v" + version : "View GitHub Releases";
+        $("hero-download-text").textContent = apkUrl ? "Download for Android" : "View GitHub Releases";
+        $("release-status").textContent = apkUrl ? "Available" : "See GitHub";
+        const notes = String(data.body || "").split(/\r?\n/).map(line => line.trim().replace(/^[-*]\s+/, "")).filter(Boolean);
+        renderReleaseNotes(notes);
       } catch (error) {
 
         console.warn(error);
@@ -1707,15 +3096,40 @@
         $("showcase-status").textContent =
           "Assignment Tracker for Android";
 
-        $("hero-version").textContent = "See GitHub";
+        $("hero-version").textContent =
+          "See GitHub";
 
-        $("version").textContent = "Latest release";
+        $("version").textContent =
+          "Latest release";
 
-        $("download").textContent = "View GitHub releases";
+        $("version").style.fontSize = "36px";
+
+        $("download-text").textContent =
+          "View GitHub Releases";
+
+        $("hero-download-text").textContent =
+          "View GitHub Releases";
+
+        $("download").href =
+          GITHUB_RELEASES + "/latest";
+
+        $("hero-download").href =
+          GITHUB_RELEASES + "/latest";
+
+        const message = document.createElement("li");
+
+        message.textContent =
+          "Visit GitHub for the latest release information.";
+
+        $("release-notes").replaceChildren(message);
+
       }
+
     }
 
-    /* GitHub download statistics */
+    /* ==========================================
+       GITHUB DOWNLOAD STATISTICS
+    ========================================== */
 
     async function loadDownloadStatistics() {
 
@@ -1733,23 +3147,28 @@
 
           const response = await fetch(
 
-            "https://api.github.com/repos/franceul/" +
+            GITHUB_API +
+            "?per_page=100&page=" +
+            page
 
-            "assignment-tracker-updates/releases" +
-
-            "?per_page=100&page=" + page
           );
 
           if (!response.ok) {
 
-            throw new Error("GitHub API unavailable");
+            throw new Error(
+              "GitHub API unavailable"
+            );
+
           }
 
           const releases = await response.json();
 
           if (!Array.isArray(releases)) {
 
-            throw new Error("Invalid GitHub response");
+            throw new Error(
+              "Invalid GitHub response"
+            );
+
           }
 
           releases.forEach(release => {
@@ -1763,43 +3182,717 @@
                 asset.name.toLowerCase().endsWith(".apk")
               ) {
 
-                total += Number(asset.download_count) || 0;
+                total +=
+                  Number(asset.download_count) || 0;
+
               }
+
             });
+
           });
 
           if (releases.length < 100) break;
 
           page++;
+
         }
 
-        count.textContent = total.toLocaleString();
+        count.textContent =
+          total.toLocaleString();
 
         note.textContent =
           "Total APK downloads across published GitHub releases.";
 
       } catch (error) {
 
+        console.warn(error);
+
         count.textContent = "—";
 
         note.textContent =
           "Download statistics are temporarily unavailable.";
+
       }
+
     }
 
-    /* Initialize website */
+    /* ==========================================
+       INITIALIZE WEBSITE
+    ========================================== */
+
+    $("current-year").textContent =
+      new Date().getFullYear();
 
     setTheme(
       document.documentElement.dataset.theme || "dark"
     );
 
+    setPreviewTheme(previewTheme);
     selectVersion(2);
+
+    scheduleMidnightCheck();
 
     loadLatestRelease();
 
     loadDownloadStatistics();
 
   </script>
+  
+  <script>
+    
+    (() => {
+    
+      /* ==========================================
+         SEASONAL BACKGROUND ENGINE
+      ========================================== */
+    
+      const canvas =
+        document.getElementById("seasonal-canvas");
+    
+      if (!canvas) return;
+    
+      const ctx = canvas.getContext("2d");
+    
+      if (!ctx) return;
+    
+      const root = document.documentElement;
+    
+      const motionPreference = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+    
+      let width = 0;
+      let height = 0;
+    
+      let particles = [];
+      let fireworks = [];
+    
+      let animationId = null;
+      let previousTime = 0;
+      let nextFirework = 0;
+    
+      let season;
+      let isLight;
+    
+      /* Configuration */
+    
+      const settings = {
+    
+        christmas: {
+          desktopParticles: 55,
+          mobileParticles: 24
+        },
+    
+        newYear: {
+          desktopParticles: 28,
+          mobileParticles: 14,
+          minimumDelay: 5000,
+          maximumDelay: 9000
+        },
+    
+        halloween: {
+          desktopParticles: 28,
+          mobileParticles: 14
+        }
+    
+      };
+    
+      function random(min, max) {
+    
+        return min + Math.random() * (max - min);
+    
+      }
+    
+      /* ==========================================
+         CANVAS RESIZING
+      ========================================== */
+    
+      function resizeCanvas() {
+    
+        const ratio = Math.min(
+          window.devicePixelRatio || 1,
+          2
+        );
+    
+        width = window.innerWidth;
+        height = window.innerHeight;
+    
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+    
+        ctx.setTransform(
+          ratio, 0, 0, ratio, 0, 0
+        );
+    
+      }
+    
+      /* ==========================================
+         CHRISTMAS SNOW
+      ========================================== */
+    
+      function createSnow() {
+    
+        const count = width < 600
+    
+          ? settings.christmas.mobileParticles
+    
+          : settings.christmas.desktopParticles;
+    
+        particles = Array.from(
+          { length: count },
+    
+          () => ({
+        
+            x: random(0, width),
+        
+            y: random(0, height),
+        
+            radius: random(.7, 2.2),
+        
+            speed: random(.18, .6),
+        
+            drift: random(.08, .25),
+        
+            phase: random(0, Math.PI * 2),
+        
+            opacity: random(.08, .32)
+        
+          })
+        
+        );
+        
+      }
+    
+      function drawSnow(time, delta) {
+    
+        ctx.fillStyle = isLight
+          ? "#456b53"
+          : "#f3eee3";
+    
+        particles.forEach(p => {
+        
+          p.y += p.speed * delta;
+        
+          p.x +=
+            Math.sin(time * .0007 + p.phase) *
+            p.drift *
+            delta;
+        
+          if (p.y > height + 5) {
+        
+            p.y = -5;
+        
+            p.x = random(0, width);
+        
+          }
+        
+          if (p.x > width + 5) {
+        
+            p.x = -5;
+        
+          }
+        
+          if (p.x < -5) {
+        
+            p.x = width + 5;
+        
+          }
+        
+          ctx.globalAlpha = isLight
+        
+            ? p.opacity * .65
+        
+            : p.opacity;
+        
+          ctx.beginPath();
+        
+          ctx.arc(
+            p.x,
+            p.y,
+            p.radius,
+            0,
+            Math.PI * 2
+          );
+        
+          ctx.fill();
+        
+        });
+    
+        ctx.globalAlpha = 1;
+    
+      }
+    
+      /* ==========================================
+         NEW YEAR SPARKLES
+      ========================================== */
+    
+      function createSparkles() {
+    
+        const count = width < 600
+    
+          ? settings.newYear.mobileParticles
+    
+          : settings.newYear.desktopParticles;
+    
+        particles = Array.from(
+          { length: count },
+    
+          () => ({
+        
+            x: random(0, width),
+        
+            y: random(0, height),
+        
+            size: random(1, 3.8),
+        
+            phase: random(0, Math.PI * 2),
+        
+            speed: random(.0005, .0014),
+        
+            opacity: random(.08, .25)
+        
+          })
+        
+        );
+        
+      }
+    
+      function drawSparkles(time) {
+    
+        ctx.fillStyle = isLight
+          ? "#64709d"
+          : "#dfc48c";
+    
+        particles.forEach(p => {
+        
+          const brightness =
+            (Math.sin(time * p.speed + p.phase) + 1) / 2;
+        
+          ctx.globalAlpha =
+            p.opacity * brightness;
+        
+          const size = p.size;
+        
+          ctx.beginPath();
+        
+          ctx.moveTo(p.x, p.y - size);
+        
+          ctx.lineTo(
+            p.x + size * .22,
+            p.y - size * .22
+          );
+        
+          ctx.lineTo(p.x + size, p.y);
+        
+          ctx.lineTo(
+            p.x + size * .22,
+            p.y + size * .22
+          );
+        
+          ctx.lineTo(p.x, p.y + size);
+        
+          ctx.lineTo(
+            p.x - size * .22,
+            p.y + size * .22
+          );
+        
+          ctx.lineTo(p.x - size, p.y);
+        
+          ctx.lineTo(
+            p.x - size * .22,
+            p.y - size * .22
+          );
+        
+          ctx.closePath();
+        
+          ctx.fill();
+        
+        });
+    
+        ctx.globalAlpha = 1;
+    
+      }
+    
+      /* ==========================================
+         SUBTLE NEW YEAR FIREWORKS
+      ========================================== */
+    
+      function createFirework() {
+    
+        const leftSide = Math.random() < .5;
+    
+        const x = leftSide
+    
+          ? random(0, width * .18)
+    
+          : random(width * .82, width);
+    
+        const y = random(
+    
+          height * .12,
+    
+          height * .85
+    
+        );
+    
+        const colors = isLight
+    
+          ? ["#96793c", "#6875a3", "#394979"]
+    
+          : ["#dfc48c", "#c5cbd8", "#a9b8ef"];
+    
+        const color = colors[
+          Math.floor(Math.random() * colors.length)
+        ];
+    
+        const count = width < 600 ? 12 : 18;
+    
+        for (let i = 0; i < count; i++) {
+        
+          const angle =
+            Math.PI * 2 * i / count;
+        
+          const speed = random(.5, 1.3);
+        
+          fireworks.push({
+        
+            x,
+        
+            y,
+        
+            vx: Math.cos(angle) * speed,
+        
+            vy: Math.sin(angle) * speed,
+        
+            life: 1,
+        
+            color
+        
+          });
+        
+        }
+    
+      }
+    
+      function drawFireworks(time, delta) {
+    
+        if (time >= nextFirework) {
+        
+          createFirework();
+        
+          nextFirework = time + random(
+        
+            settings.newYear.minimumDelay,
+        
+            settings.newYear.maximumDelay
+        
+          );
+        
+        }
+    
+        fireworks = fireworks.filter(p => {
+        
+          p.x += p.vx * delta;
+        
+          p.y += p.vy * delta;
+        
+          p.vy += .003 * delta;
+        
+          p.vx *= Math.pow(.992, delta);
+        
+          p.vy *= Math.pow(.992, delta);
+        
+          p.life -= .005 * delta;
+        
+          if (p.life <= 0) return false;
+        
+          ctx.globalAlpha = p.life * .22;
+        
+          ctx.strokeStyle = p.color;
+        
+          ctx.lineWidth = 1.3;
+        
+          ctx.lineCap = "round";
+        
+          ctx.beginPath();
+        
+          ctx.moveTo(
+            p.x - p.vx * 10,
+            p.y - p.vy * 10
+          );
+        
+          ctx.lineTo(p.x, p.y);
+        
+          ctx.stroke();
+        
+          return true;
+        
+        });
+    
+        ctx.globalAlpha = 1;
+    
+      }
+    
+      /* ==========================================
+         HALLOWEEN EMBERS
+      ========================================== */
+    
+      function createEmbers() {
+    
+        const count = width < 600
+    
+          ? settings.halloween.mobileParticles
+    
+          : settings.halloween.desktopParticles;
+    
+        particles = Array.from(
+          { length: count },
+    
+          () => ({
+        
+            x: random(0, width),
+        
+            y: random(0, height),
+        
+            radius: random(.6, 1.8),
+        
+            speed: random(.1, .35),
+        
+            phase: random(0, Math.PI * 2),
+        
+            opacity: random(.08, .28),
+        
+            color: Math.random() < .65
+        
+              ? "#f29a38"
+        
+              : "#b28bd2"
+        
+          })
+        
+        );
+        
+      }
+    
+      function drawEmbers(time, delta) {
+    
+        particles.forEach(p => {
+        
+          p.y -= p.speed * delta;
+        
+          p.x +=
+            Math.sin(time * .0008 + p.phase) *
+            .18 *
+            delta;
+        
+          if (p.y < -5) {
+        
+            p.y = height + 5;
+        
+            p.x = random(0, width);
+        
+          }
+        
+          const flicker =
+        
+            .7 +
+        
+            Math.sin(time * .002 + p.phase) * .3;
+        
+          ctx.globalAlpha = p.opacity * flicker;
+        
+          ctx.fillStyle = p.color;
+        
+          ctx.beginPath();
+        
+          ctx.arc(
+            p.x,
+            p.y,
+            p.radius,
+            0,
+            Math.PI * 2
+          );
+        
+          ctx.fill();
+        
+        });
+    
+        ctx.globalAlpha = 1;
+    
+      }
+    
+      /* ==========================================
+         ANIMATION LOOP
+    
+         Limited to approximately 30 FPS.
+      ========================================== */
+    
+      function animate(time) {
+    
+        if (
+          document.hidden ||
+          motionPreference.matches
+        ) {
+          return;
+        }
+    
+        animationId =
+          requestAnimationFrame(animate);
+    
+        const elapsed = time - previousTime;
+    
+        if (elapsed < 1000 / 30) return;
+    
+        const delta = previousTime
+    
+          ? Math.min(elapsed / 16.67, 3)
+    
+          : 1;
+    
+        previousTime = time;
+    
+        ctx.clearRect(0, 0, width, height);
+    
+        switch (season) {
+        
+          case "christmas":
+        
+            drawSnow(time, delta);
+        
+            break;
+        
+          case "new-year":
+        
+            drawSparkles(time);
+        
+            drawFireworks(time, delta);
+        
+            break;
+        
+          case "halloween":
+        
+            drawEmbers(time, delta);
+        
+            break;
+        
+        }
+    
+      }
+    
+      /* ==========================================
+         INITIALIZE AND REFRESH EFFECTS
+      ========================================== */
+    
+      function initializeEffects() {
+    
+        cancelAnimationFrame(animationId);
+    
+        particles = [];
+    
+        fireworks = [];
+    
+        previousTime = 0;
+    
+        nextFirework = performance.now() + 1200;
+    
+        season =
+          root.dataset.season || "regular";
+    
+        isLight =
+          root.dataset.theme === "light";
+    
+        resizeCanvas();
+    
+        ctx.clearRect(0, 0, width, height);
+    
+        if (
+          motionPreference.matches ||
+          document.hidden || season === "regular"
+        ) {
+          return;
+        }
+    
+        switch (season) {
+        
+          case "christmas":
+        
+            createSnow();
+        
+            break;
+        
+          case "new-year":
+        
+            createSparkles();
+        
+            break;
+        
+          case "halloween":
+        
+            createEmbers();
+        
+            break;
+        
+        }
+    
+        animationId =
+          requestAnimationFrame(animate);
+    
+      }
+    
+      /* Detect seasonal and light/dark mode changes */
+    
+      const observer = new MutationObserver(
+        initializeEffects
+      );
+    
+      observer.observe(root, {
+    
+        attributes: true,
+    
+        attributeFilter: [
+          "data-season",
+          "data-theme"
+        ]
+    
+      });
+    
+      /* Resize handling */
+    
+      let resizeTimer;
+    
+      window.addEventListener("resize", () => {
+    
+        clearTimeout(resizeTimer);
+    
+        resizeTimer = setTimeout(
+          initializeEffects,
+          150
+        );
+    
+      });
+    
+      /* Pause animation when the tab is inactive */
+    
+      document.addEventListener(
+        "visibilitychange",
+        initializeEffects
+      );
+    
+      /* Respect accessibility preferences */
+    
+      motionPreference.addEventListener(
+        "change",
+        initializeEffects
+      );
+    
+      /* Start */
+    
+      initializeEffects();
+    
+    })();
+    
+    </script>
 
 </body>
-  </html>
+
+</html>
