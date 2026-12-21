@@ -1,12 +1,14 @@
 {
-  "latestVersion": "2.3.2",
+  "latestVersion": "2.4.2",
   "releaseNotes": [
-    "Completely redesigned Home and Settings interfaces.",
-    "Refined light and dark mode color palettes.",
-    "Customizable pie chart and block dashboards.",
-    "Improved assignment cards and navigation.",
-    "Clearer assignment counts and empty states.",
-    "General usability improvements and bug fixes."
+    "Added automatic date-based seasonal themes for Christmas, New Year, and Halloween.",
+  "Updated the runtime version configuration to support OTA updates for v2.4.2 and compatible future versions.",
+  "Added manual controls for switching app themes.",
+  "Adjusted the placement of the New Assignment, Cancel, and Add Assignment buttons to prevent overlap with the Android navigation bar.",
+  "Renamed the Araling Panlipunan subject to Social Studies.",
+  "Fixed an issue where the dashboard legend incorrectly counted assignments with overlapping statuses, such as Overdue and In Progress or Overdue and Not Started.",
+  "Fixed inconsistent app icon sizes between the Home and Settings pages.",
+  "Added splash screen animations."
   ],
   "apkUrl": "https://github.com/franceul/assignment-tracker-updates/releases/download/v2.3.2/AssignmentTracker-v2.3.2.apk",
   "websiteUrl": "https://franceul.github.io/assignment-tracker-updates/",
