@@ -1681,7 +1681,7 @@
                     aria-label="Preview version 2.4.2">
 
               <img id="current-preview"
-                   src="./assets/v2.3-dark.jpg"
+                   src="./assets/v2.4.2-dark.jpg"
                    alt="Assignment Tracker v2.4.2">
 
             </button>
@@ -2340,7 +2340,7 @@
       const label = document.createElement("p");
 
       label.textContent =
-        "v" + version + " · Preview unavailable";
+        "v" + version + " · Preview coming soon";
 
       fallback.append(heading, label);
 
@@ -2462,13 +2462,13 @@
 
       const seasonalImage =
         "./assets/" +
-        (edition.file === "regular" ? "v2.3" : edition.file) +
+        (edition.file === "regular" ? "v2.4.2" : edition.file) +
         "-" +
         previewTheme +
         ".jpg";
 
       const fallbackImage =
-        "./assets/v2.3-" +
+        "./assets/v2.4.2-" +
         previewTheme +
         ".jpg";
 
@@ -2513,7 +2513,7 @@
 
           image.alt = isFallback
 
-            ? "Assignment Tracker v2.3 in " +
+            ? "Assignment Tracker v2.4.2 (Regular Edition) in " +
               previewTheme +
               " mode"
 
@@ -2527,7 +2527,7 @@
 
           versions[2].caption = isFallback
 
-            ? "v2.3 preview · " + modeLabel
+            ? "Regular Edition · " + modeLabel
 
             : edition.name;
 
@@ -2560,9 +2560,9 @@
 
           if (request !== previewRequest) return;
 
-          /* Fall back to existing v2.3 screenshots */
+          /* Fall back to regular v2.4.2 screenshots */
 
-          if (!isFallback) {
+          if (!isFallback && source !== fallbackImage) {
 
             loadScreenshot(
               fallbackImage,
@@ -2589,7 +2589,7 @@
           );
 
           versions[2].caption =
-            "Preview unavailable";
+            "Preview coming soon";
 
           if (selectedVersion === 2) {
 
